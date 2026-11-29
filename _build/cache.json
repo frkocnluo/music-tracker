@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updatedAt": "2026-11-29T05:50:08.424Z",
+    "updatedAt": "2026-11-29T19:58:37.994Z",
     "policy": {
       "timeoutMs": 20000,
       "retries": 3,
@@ -28,10 +28,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 867,
+      "ms": 620,
       "error": null,
-      "fetchedAt": "2026-11-29T05:50:08.424Z",
-      "lastOkAt": "2026-11-29T05:50:08.424Z",
+      "fetchedAt": "2026-11-29T19:58:37.994Z",
+      "lastOkAt": "2026-11-29T19:58:37.994Z",
       "itemCount": 10,
       "items": [
         {
@@ -177,12 +177,26 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 592,
+      "ms": 603,
       "error": null,
-      "fetchedAt": "2026-11-29T05:50:08.424Z",
-      "lastOkAt": "2026-11-29T05:50:08.424Z",
+      "fetchedAt": "2026-11-29T19:58:37.994Z",
+      "lastOkAt": "2026-11-29T19:58:37.994Z",
       "itemCount": 32,
       "items": [
+        {
+          "title": "Wolfgang Voigt’s Gas Turns 30",
+          "link": "https://thequietus.com/opinion-and-essays/anniversary/wolfgang-voigt-gas-albums/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/f5ee36257891fe23250e453dd32640f0.jpg-700x700.webp",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-29",
+          "description": "Long term fan David Stubbs sees Gas as a bridge between Krautrock and \"the great dancefloor movements of the late 20th/early 21st century\" For an immediate, extended introduction to the dense topography of Gas, I recommend track five on Königsforst, the third album in the Gas series, released in 1999. It begins with the ghostly, celestial, blast of Alpine long horns, a looming, three-note motif which reverberates throughout the track, rolling magisterially like fog passing over vast hills of tall pines. After a minute or so, a 4/4 beat strikes up, muffled and diminished, like an outboard motor on a lake below overwhelmed by mist. The track swells and recedes, ebbs and billows, coming and looping and overlapping again and again,... The post Wolfgang Voigt’s Gas Turns 30 appeared first on The Quietus .",
+          "categories": [
+            "Anniversary",
+            "GAS"
+          ],
+          "author": "John Doran"
+        },
         {
           "title": "Remembering Jean-Claude Vannier",
           "link": "https://thequietus.com/news/remember-them/jean-claude-vannier-obituary/",
@@ -199,11 +213,11 @@
         {
           "title": "Paperback Writers: Why Do Rock Stars Make Terrible Novelists?",
           "link": "https://thequietus.com/culture/books/paperback-writers-why-do-rock-stars-make-terrible-novelists-essay/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/books-with-Darnielle-Vlautin-640x466.jpg",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/image1-700x466.jpeg",
           "embedId": "",
           "audioSrc": "",
           "pubDate": "2026-11-28",
-          "description": "The Go-Betweens' Robert Forster has a novel out – it joins a wretched parade of books by pop musicians hellbent on parlaying their fame in the publishing world Earlier this year, Robert Forster, ex-Go-Between and respected elder-statesman of indie rock, did something only a handful of his peers have had the nerve – or foolhardiness – to do before. He put his reputation on the line, flung all caution to the wind and went and published a novel. In doing so he joined a coterie of A-listers who, at some point in their careers, decided to apply their considerable talents as songwriters to longform prose fiction: a not-too-shabby crew that includes the likes of Bob Dylan, Gil Scott-Heron, Robert Calvert, Nick Cave,... The post Paperback Writers: Why Do Rock Stars Make Terrible Novelists? appeared first on The Quietus .",
+          "description": "The Go-Betweens' Robert Forster has a novel out – it joins a wretched parade of books by pop musicians hellbent on parlaying their fame in the publishing world, says W.B. Gooderham Earlier this year, Robert Forster, ex-Go-Between and respected elder-statesman of indie rock, did something only a handful of his peers have had the nerve – or foolhardiness – to do before. He put his reputation on the line, flung all caution to the wind and went and published a novel. In doing so he joined a coterie of A-listers who, at some point in their careers, decided to apply their considerable talents as songwriters to longform prose fiction: a not-too-shabby crew that includes the likes of Bob Dylan, Gil Scott-Heron, Robert... The post Paperback Writers: Why Do Rock Stars Make Terrible Novelists? appeared first on The Quietus .",
           "categories": [
             "Books"
           ],
@@ -613,19 +627,6 @@
             "Books"
           ],
           "author": "Robert Barry"
-        },
-        {
-          "title": "A Departure: Joni Mitchell’s Hejira at 50",
-          "link": "https://thequietus.com/opinion-and-essays/anniversary/joni-mitchell-hejira-review/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Hejira_5b996717_thumbnail_4096-700x700.webp",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-21",
-          "description": "Kat Lister looks at a radical shift in the 'open road' narrative as exemplified in Joni Mitchell's relatively overlooked eighth album In October of this year, a 17-person expedition voyaged 2,500 miles from the coastline of Papua New Guinea, to a remote Pacific lagoon, looking for Amelia Earhart’s lost aircraft. Satellite images some six years earlier had shown what was believed to be a submerged object with a metallic glint in shallow water. And the glint suggested something to the expedition’s leader, Richard Pettigrew, even if that “something” turned out to be illusory. Which it did. \"You know, Amelia herself said, 'Adventure is worthwhile in itself',” he mused with reporters upon his return – after a week in which the... The post A Departure: Joni Mitchell’s Hejira at 50 appeared first on The Quietus .",
-          "categories": [
-            "Anniversary"
-          ],
-          "author": "John Doran"
         }
       ]
     },
@@ -1143,10 +1144,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 196,
+      "ms": 212,
       "error": null,
-      "fetchedAt": "2026-11-29T05:50:08.424Z",
-      "lastOkAt": "2026-11-29T05:50:08.424Z",
+      "fetchedAt": "2026-11-29T19:58:37.994Z",
+      "lastOkAt": "2026-11-29T19:58:37.994Z",
       "itemCount": 29,
       "items": [
         {
@@ -1541,10 +1542,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 521,
+      "ms": 629,
       "error": null,
-      "fetchedAt": "2026-11-29T05:50:08.424Z",
-      "lastOkAt": "2026-11-29T05:50:08.424Z",
+      "fetchedAt": "2026-11-29T19:58:37.994Z",
+      "lastOkAt": "2026-11-29T19:58:37.994Z",
       "itemCount": 40,
       "items": [
         {
@@ -2203,10 +2204,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 222,
+      "ms": 226,
       "error": null,
-      "fetchedAt": "2026-11-29T05:50:08.424Z",
-      "lastOkAt": "2026-11-29T05:50:08.424Z",
+      "fetchedAt": "2026-11-29T19:58:37.994Z",
+      "lastOkAt": "2026-11-29T19:58:37.994Z",
       "itemCount": 15,
       "items": [
         {

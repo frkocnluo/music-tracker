@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updatedAt": "2026-11-29T19:58:37.994Z",
+    "updatedAt": "2026-11-30T06:28:02.659Z",
     "policy": {
       "timeoutMs": 20000,
       "retries": 3,
@@ -28,10 +28,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 620,
+      "ms": 585,
       "error": null,
-      "fetchedAt": "2026-11-29T19:58:37.994Z",
-      "lastOkAt": "2026-11-29T19:58:37.994Z",
+      "fetchedAt": "2026-11-30T06:28:02.659Z",
+      "lastOkAt": "2026-11-30T06:28:02.659Z",
       "itemCount": 10,
       "items": [
         {
@@ -177,12 +177,25 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 603,
+      "ms": 537,
       "error": null,
-      "fetchedAt": "2026-11-29T19:58:37.994Z",
-      "lastOkAt": "2026-11-29T19:58:37.994Z",
+      "fetchedAt": "2026-11-30T06:28:02.659Z",
+      "lastOkAt": "2026-11-30T06:28:02.659Z",
       "itemCount": 32,
       "items": [
+        {
+          "title": "Anton Anishchanka – Imšara",
+          "link": "https://thequietus.com/quietus-reviews/anton-anishchanka-imsara-review/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/imsara.avif",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "Anton Anishchanka Imšara In the wetlands of Belarus, Anton Anishchanka finds a sensibility almost like jazz IMŠARA by Anton Anishchanka The marshes have their own soundscape. Anton Anishchanka discovers it in the Belarusian wetlands, blending nature’s sounds with improvisation, folk songs and local stories. Imšara is a journey lasting almost 90 minutes, straddling the line between ambient music and ethnographic documentary, where nature is not merely a backdrop but a full-fledged co-creator. Anishchanka’s earlier recordings demonstrate an interest in the relationships between sound, memory and landscape. On Krope, he combined archival recordings of Belarusian folk songs with electronic music and field recordings, whilst Hłybokaje / Čarbamysła is a soundscape portrait of a Belarusian nature reserve, composed of the sounds of over thirty animal species. Imšara began... The post Anton Anishchanka – Imšara appeared first on The Quietus .",
+          "categories": [
+            "Reviews"
+          ],
+          "author": "Robert Barry"
+        },
         {
           "title": "Wolfgang Voigt’s Gas Turns 30",
           "link": "https://thequietus.com/opinion-and-essays/anniversary/wolfgang-voigt-gas-albums/",
@@ -612,19 +625,6 @@
           "description": "Robyn Rocket and People You May of Heard Of Open Doors to Other People’s Worlds Featuring guests Seb Rochford, Rozi Plain, Daniel Wakeford and Momoko Gill (among others), Open Doors to Other People’s Worlds is an echo-laden psychedelic epic Open Doors To Other People's worlds by Robyn Rocket and People You May Of Heard Of Open Doors to Other People’s Worlds is a wonderful and refreshing record, full of diverse topics and viewpoints. It is blessed with a radiant wisdom rarely encountered. All the listener has to do is pay attention to songs about death on Mount Everest, swimming with seals, and being tolerant to others. The project was initiated by Heart n Soul member, bandleader, composer, activist and player of the “space trumpet”, Robyn... The post Robyn Rocket and People You May of Heard Of – Open Doors to Other People’s Worlds appeared first on The Quietus .",
           "categories": [
             "Reviews"
-          ],
-          "author": "Robert Barry"
-        },
-        {
-          "title": "Catch of the Day: Boats, Brexit and the Politics of Fish & Chips",
-          "link": "https://thequietus.com/culture/books/catch-of-the-day-boats-brexit-and-the-politics-of-fish-chips-lewis-bassett-the-full-english-extract/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Fish_and_chips-700x466.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-21",
-          "description": "In an exclusive extract from his new book, The Full English: The Ways We Eat and Why, chef and sociologist Lewis Bassett looks at how a dish of 'French' style potatoes (actually Belgian) and imported haddock became a potent symbol of the British nation Photo: Andrew Dunn. Creative Commons Attribution-Share Alike 2.0 I met Graham Doswell in Eastbourne about a month before setting sail on the St George. I’m waiting for Graham at the train station when he messages to say he’s outside in a white pickup. This, as it turns out, is not the statement vehicle it is in London but a practical truck with room for a pallet of fish in the back. When I hop in, Graham, who is... The post Catch of the Day: Boats, Brexit and the Politics of Fish & Chips appeared first on The Quietus .",
-          "categories": [
-            "Books"
           ],
           "author": "Robert Barry"
         }
@@ -1144,12 +1144,64 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 212,
+      "ms": 133,
       "error": null,
-      "fetchedAt": "2026-11-29T19:58:37.994Z",
-      "lastOkAt": "2026-11-29T19:58:37.994Z",
+      "fetchedAt": "2026-11-30T06:28:02.659Z",
+      "lastOkAt": "2026-11-30T06:28:02.659Z",
       "itemCount": 29,
       "items": [
+        {
+          "title": "you made me / skin on linen",
+          "link": "https://pitchfork.com/reviews/albums/piss-you-made-me-skin-on-linen/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0487d76d6d61b184ee2db3/master/pass/PISS%20-%20you%20made%20me%20:%20skin%20on%20linen%20album%20art.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "A combination of punk, samples, poetry, and performance art fueled by rage and solidarity, the Vancouver band’s debut is not so much about sexual violence as of it.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Marissa Lorusso"
+        },
+        {
+          "title": "Bad Blade",
+          "link": "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b05dd22559c52365e388058/master/pass/Fly%20Anakin%20Real%20Bad%20Man%20Bad%20Blade.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "The Virginia rapper’s latest collaborative album is lush and inspired, with an ambling energy that feels born of a creative rush.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Dash Lewis"
+        },
+        {
+          "title": "Animative",
+          "link": "https://pitchfork.com/reviews/albums/josh-johnson-animative/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b05adcebcd3f798e9a766da/master/pass/Josh%20Johnson%20-%20Animative.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "The Los Angeles saxophonist, a member of SML and Jeff Parker’s ETA IVtet, pushes both his horn and familiar jazz idioms in unexpected directions, prioritizing risk without sacrificing cohesion.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Rae-Aila Crumble"
+        },
+        {
+          "title": "Apiformes",
+          "link": "https://pitchfork.com/reviews/albums/polygonia-simon-popp-apiformes/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b04a5d6bdb0d58bfb7a8441/master/pass/Polygonia%20&amp;%20Simon%20Popp%20-%20Apiformes%20album%20art.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "The electronic producer and jazz drummer collaborate on a set of lucid, dexterous compositions that tinker with the porous boundaries of organic and synthetic sound.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "H.D. Angel"
+        },
         {
           "title": "La Ola Nocturna: Experimental Songs & Deviant Pop From the Spanish ’80s",
           "link": "https://pitchfork.com/reviews/albums/various-artists-la-ola-nocturna-experimental-songs-and-deviant-pop-from-the-spanish-80s/",
@@ -1474,58 +1526,6 @@
             "Reviews / Albums"
           ],
           "author": "Stuart Berman"
-        },
-        {
-          "title": "file_1",
-          "link": "https://pitchfork.com/reviews/albums/nori-file-1/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afb29aaa71db743e65f6c48/master/pass/Nori%20-%20file_1%20album%20art.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-17",
-          "description": "Inspired by the video games and grime music he grew up on, the 24-year-old English rapper applies the hard-hitting flows to songs full of bright synths and heavy emotions.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Anthony Seaman"
-        },
-        {
-          "title": "Trouble Mountain",
-          "link": "https://pitchfork.com/reviews/albums/aesop-rock-blockhead-trouble-mountain/",
-          "imageUrl": "https://media.pitchfork.com/photos/6aaac624ad0fe83d03e9ab40/master/pass/unnamed%20-%202026-09-16T123102.621.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-16",
-          "description": "Aesop Rock is a maverick solo traveler in the craggy cartography of Blockhead’s sample-rich beats on the duo’s second full-length collaboration.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Stephen Kearse"
-        },
-        {
-          "title": "Music for Empty Stadiums",
-          "link": "https://pitchfork.com/reviews/albums/or-music-for-empty-stadiums/",
-          "imageUrl": "https://media.pitchfork.com/photos/6af72b09df86836dcc15cc34/master/pass/OR%20-%20Music%20for%20Empty%20Stadiums%20album%20art.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-16",
-          "description": "Producer John Talabot’s pandemic peak-time tracks envision the vacant dancefloors of spring 2020 with serrated supersaws and endlessly cycling arpeggios that feel like climbing the walls.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Philip Sherburne"
-        },
-        {
-          "title": "Advanced White Trash",
-          "link": "https://pitchfork.com/reviews/albums/sam-gendel-advanced-white-trash/",
-          "imageUrl": "https://media.pitchfork.com/photos/6af743ede1ccc152eeb10913/master/pass/Sam%20Gendel%20-%20Advanced%20White%20Trash.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-16",
-          "description": "The prolific Los Angeles saxophonist’s latest album is a curveball, trading his typically jazz-adjacent turf for a fantasy land of Auto-Tuned sing-rapping, hip-hop beats, and dragon slaying.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Linnie Greene"
         }
       ]
     },
@@ -1542,10 +1542,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 629,
+      "ms": 321,
       "error": null,
-      "fetchedAt": "2026-11-29T19:58:37.994Z",
-      "lastOkAt": "2026-11-29T19:58:37.994Z",
+      "fetchedAt": "2026-11-30T06:28:02.659Z",
+      "lastOkAt": "2026-11-30T06:28:02.659Z",
       "itemCount": 40,
       "items": [
         {
@@ -2204,10 +2204,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 226,
+      "ms": 219,
       "error": null,
-      "fetchedAt": "2026-11-29T19:58:37.994Z",
-      "lastOkAt": "2026-11-29T19:58:37.994Z",
+      "fetchedAt": "2026-11-30T06:28:02.659Z",
+      "lastOkAt": "2026-11-30T06:28:02.659Z",
       "itemCount": 15,
       "items": [
         {
@@ -2379,25 +2379,9 @@
     }
   ],
   "enrichment": {
-    "https://pitchfork.com/reviews/albums/sam-gendel-advanced-white-trash/": {
-      "artist": "Sam Gendel",
-      "album": "Advanced White Trash"
-    },
-    "https://pitchfork.com/reviews/albums/aesop-rock-blockhead-trouble-mountain/": {
-      "artist": "Aesop Rock / Blockhead",
-      "album": "Trouble Mountain"
-    },
-    "https://pitchfork.com/reviews/albums/or-music-for-empty-stadiums/": {
-      "artist": "OR",
-      "album": "Music for Empty Stadiums"
-    },
     "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/": {
       "artist": "Snoh Aalegra",
       "album": "Legendary Love"
-    },
-    "https://pitchfork.com/reviews/albums/nori-file-1/": {
-      "artist": "Nori",
-      "album": "file_1"
     },
     "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/": {
       "artist": "cute",
@@ -2494,6 +2478,22 @@
     "https://pitchfork.com/reviews/albums/various-artists-la-ola-nocturna-experimental-songs-and-deviant-pop-from-the-spanish-80s/": {
       "artist": "Various Artists",
       "album": "La Ola Nocturna: Experimental Songs & Deviant Pop From the Spanish ’80s"
+    },
+    "https://pitchfork.com/reviews/albums/josh-johnson-animative/": {
+      "artist": "Josh Johnson",
+      "album": "Animative"
+    },
+    "https://pitchfork.com/reviews/albums/piss-you-made-me-skin-on-linen/": {
+      "artist": "PISS",
+      "album": "you made me / skin on linen"
+    },
+    "https://pitchfork.com/reviews/albums/polygonia-simon-popp-apiformes/": {
+      "artist": "Polygonia / Simon Popp",
+      "album": "Apiformes"
+    },
+    "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/": {
+      "artist": "Real Bad Man / Fly Anakin",
+      "album": "Bad Blade"
     }
   }
 }

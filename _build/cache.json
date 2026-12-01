@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updatedAt": "2026-11-30T06:28:02.659Z",
+    "updatedAt": "2026-12-01T01:11:48.819Z",
     "policy": {
       "timeoutMs": 20000,
       "retries": 3,
@@ -28,10 +28,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 585,
+      "ms": 771,
       "error": null,
-      "fetchedAt": "2026-11-30T06:28:02.659Z",
-      "lastOkAt": "2026-11-30T06:28:02.659Z",
+      "fetchedAt": "2026-12-01T01:11:48.819Z",
+      "lastOkAt": "2026-12-01T01:11:48.819Z",
       "itemCount": 10,
       "items": [
         {
@@ -177,12 +177,51 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 537,
+      "ms": 579,
       "error": null,
-      "fetchedAt": "2026-11-30T06:28:02.659Z",
-      "lastOkAt": "2026-11-30T06:28:02.659Z",
+      "fetchedAt": "2026-12-01T01:11:48.819Z",
+      "lastOkAt": "2026-12-01T01:11:48.819Z",
       "itemCount": 32,
       "items": [
+        {
+          "title": "tQ’s Subscriber Playlist for November is Here!",
+          "link": "https://thequietus.com/subscriber-area/monthly-playlists/your-november-playlist-is-here/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/2026_11_November-700x700.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "Catch up with all the astonishing perks our subscribers were sent last month, as well as the playlist rounding up everything we wrote about on the site Before we crack on with the links to the playlist of everything we wrote about during a very busy November, a quick reminder of all the exclusive material we sent to our Subscriber and Subscriber Plus tier supporters over the past month. In the Low Culture Podcast, John and Luke discussed The Walker Brothers’ pioneering swansong, Nite Flights, examining it in the context of Scott Walker’s later solo career. For the Low Culture Essay, novelist Michael Smith went deep as he tried to persuade his family to get to grips with the Platonic Solids,... The post tQ’s Subscriber Playlist for November is Here! appeared first on The Quietus .",
+          "categories": [
+            "Monthly Playlists"
+          ],
+          "author": "Luke Turner"
+        },
+        {
+          "title": "The Strange World Of… Throwing Muses",
+          "link": "https://thequietus.com/interviews/strange-world-of/throwing-muses-best-music/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Screenshot-2026-11-30-at-08.25.20-700x466.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "Kristin Hersh talks to Lottie Brazier about 40 years of Throwing Muses, the flood that reconfigured a guitar pedal and which of her songs are actually real. Portrait by Andrew Catlin / 4AD The lyrics of Throwing Muses’ long-time songwriter Kristin Hersh often feel most close to the trauma-dream logic of female surrealists like Leonora Carrington or Frida Kahlo. Their visual imagery is bewitching as it is filled with situational, gendered and cosmic anxiety subtexts; Hersh’s lyrics too are earthy and otherworldly, in ways that are distressing, comforting, righteous, funny, frank, or totally baffling. Throwing Muses songs are also littered with fleeting images and poetic non-sequiturs describing a tilted, Southern Gothic domesticity. As she told The Guardian, Hersh received a head injury... The post The Strange World Of… Throwing Muses appeared first on The Quietus .",
+          "categories": [
+            "Strange World Of..."
+          ],
+          "author": "John Doran"
+        },
+        {
+          "title": "Kill Alters – We Can Rot Together",
+          "link": "https://thequietus.com/quietus-reviews/kill-alters-we-can-rot-together-review/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/kill-alters-we-can-rot.avif",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-11-30",
+          "description": "Kill Alters We Can Rot Together New York City artist creates scattershot adrenaline-infused hyperpop with a touch of trance We Can Rot Together by Kill Alters Taking the album title literally, one might presume We Can Rot Together to be a nihilistic black metal album from a band called Dirt Glove or Nailed Coffin or something. But, in the context of 2026, the word ‘rot’ has come to mean more than its literal term thanks to social media conjuring the expression ‘brainrot’, a word that encompasses the mindlessness and decreased attention span resulting from endless scrolling of short-form online content. With the latest album by New York City-based Kill Alters, Bonnie Baxter takes the solo reins from Nicos Kennedy and Hisham Bharoocha to bring a... The post Kill Alters – We Can Rot Together appeared first on The Quietus .",
+          "categories": [
+            "Reviews"
+          ],
+          "author": "Robert Barry"
+        },
         {
           "title": "Anton Anishchanka – Imšara",
           "link": "https://thequietus.com/quietus-reviews/anton-anishchanka-imsara-review/",
@@ -588,45 +627,6 @@
             "Portishead"
           ],
           "author": "Christian Eede"
-        },
-        {
-          "title": "Nikola Balberčáková Discusses New Album and Upcoming PAF Olomouc Appearance",
-          "link": "https://thequietus.com/news/nikola-balbercakova-interview/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Screenshot-2026-11-26-at-01.45.05-700x466.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-23",
-          "description": "Irina Shtreis talks to Nikola Balberčáková about her troubling AV piece r/ForeverAlone and the new work she will present in Olomouc this December Social media narratives may not be the easiest material to work with when creating convincing artwork. It can be hard to sift through layers of superfluous information. Genuine personal stories often get tangled up with attempts at creative writing. Despite potential pitfalls, Prague-based Slovakian artist Nikola Balberčáková delved into online forums in order to produce a critically-acclaimed audiovisual work called r/ForeverAlone. The 2024 project drew inspiration from the eponymous digital community on Reddit. The content on the titular subreddit is shared by users struggling with chronic loneliness and the feeling they are unable to build a romantic relationship. With the camera... The post Nikola Balberčáková Discusses New Album and Upcoming PAF Olomouc Appearance appeared first on The Quietus .",
-          "categories": [
-            "News"
-          ],
-          "author": "John Doran"
-        },
-        {
-          "title": "Guest Playlist: Marina Herlop",
-          "link": "https://thequietus.com/subscriber-area/playlists/guest-playlist-marina-herlop/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/03_DJA_DJA_Promo_Small-700x466.png",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-23",
-          "description": "Having delivered one of the most ambitious records of 2026 with last month's Dja Dja, the Catalan composer presents a 20-track playlist of the influences that fed into it, available exclusively for tQ Subscriber Plus tier members Photo by Silvio Deiaco, Danilo Gambara & Christian Kondić Music journalists love to declare the influences that must have gone into a new album, but often the artists themselves are left baffled by such comparisons. We thought, why not go straight to the source? Marina Herlop is a Catalan composer, vocalist and pianist, whose new album Dja Dja was self-released last month. Taking its structure from the archetypal Hero's Journey, the record took shape over three years, with Herlop using a huge cardboard diagram on her studio floor,... The post Guest Playlist: Marina Herlop appeared first on The Quietus .",
-          "categories": [
-            "Playlists"
-          ],
-          "author": "Patrick Clarke"
-        },
-        {
-          "title": "Robyn Rocket and People You May of Heard Of – Open Doors to Other People’s Worlds",
-          "link": "https://thequietus.com/quietus-reviews/robyn-rocket-and-people-you-may-of-heard-of-open-doors-to-other-peoples-worlds-review/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/robyn-rocket-open-doors.avif",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-23",
-          "description": "Robyn Rocket and People You May of Heard Of Open Doors to Other People’s Worlds Featuring guests Seb Rochford, Rozi Plain, Daniel Wakeford and Momoko Gill (among others), Open Doors to Other People’s Worlds is an echo-laden psychedelic epic Open Doors To Other People's worlds by Robyn Rocket and People You May Of Heard Of Open Doors to Other People’s Worlds is a wonderful and refreshing record, full of diverse topics and viewpoints. It is blessed with a radiant wisdom rarely encountered. All the listener has to do is pay attention to songs about death on Mount Everest, swimming with seals, and being tolerant to others. The project was initiated by Heart n Soul member, bandleader, composer, activist and player of the “space trumpet”, Robyn... The post Robyn Rocket and People You May of Heard Of – Open Doors to Other People’s Worlds appeared first on The Quietus .",
-          "categories": [
-            "Reviews"
-          ],
-          "author": "Robert Barry"
         }
       ]
     },
@@ -1144,10 +1144,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 133,
+      "ms": 108,
       "error": null,
-      "fetchedAt": "2026-11-30T06:28:02.659Z",
-      "lastOkAt": "2026-11-30T06:28:02.659Z",
+      "fetchedAt": "2026-12-01T01:11:48.819Z",
+      "lastOkAt": "2026-12-01T01:11:48.819Z",
       "itemCount": 29,
       "items": [
         {
@@ -1542,10 +1542,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 321,
+      "ms": 233,
       "error": null,
-      "fetchedAt": "2026-11-30T06:28:02.659Z",
-      "lastOkAt": "2026-11-30T06:28:02.659Z",
+      "fetchedAt": "2026-12-01T01:11:48.819Z",
+      "lastOkAt": "2026-12-01T01:11:48.819Z",
       "itemCount": 40,
       "items": [
         {
@@ -2204,10 +2204,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 219,
+      "ms": 210,
       "error": null,
-      "fetchedAt": "2026-11-30T06:28:02.659Z",
-      "lastOkAt": "2026-11-30T06:28:02.659Z",
+      "fetchedAt": "2026-12-01T01:11:48.819Z",
+      "lastOkAt": "2026-12-01T01:11:48.819Z",
       "itemCount": 15,
       "items": [
         {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updatedAt": "2026-12-01T01:11:48.819Z",
+    "updatedAt": "2026-12-02T10:12:58.952Z",
     "policy": {
       "timeoutMs": 20000,
       "retries": 3,
@@ -28,10 +28,10 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 771,
+      "ms": 623,
       "error": null,
-      "fetchedAt": "2026-12-01T01:11:48.819Z",
-      "lastOkAt": "2026-12-01T01:11:48.819Z",
+      "fetchedAt": "2026-12-02T10:12:58.952Z",
+      "lastOkAt": "2026-12-02T10:12:58.952Z",
       "itemCount": 10,
       "items": [
         {
@@ -177,12 +177,90 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 579,
+      "ms": 588,
       "error": null,
-      "fetchedAt": "2026-12-01T01:11:48.819Z",
-      "lastOkAt": "2026-12-01T01:11:48.819Z",
+      "fetchedAt": "2026-12-02T10:12:58.952Z",
+      "lastOkAt": "2026-12-02T10:12:58.952Z",
       "itemCount": 32,
       "items": [
+        {
+          "title": "Decades: Celebrating the Influence of Salford’s The White Hotel",
+          "link": "https://thequietus.com/opinion-and-essays/black-sky-thinking/the-white-hotel-salford/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/378-TWH2024-700x466.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "As the crucial Salford underground venue closes its metal shutters for the last time, Fergal Kinney speaks with aya, Blackhaine, Rainy Miller, Iceboy Violet and more about the history of the venue. Main image Timon Benson First, they brought out the coffin. On the street, mourners wiped tears behind netted veils as paparazzi lenses shuttered. The late summer sun shone on early evening Salford, as lads wore full black-tie garb; girls, velvet dresses. This was the funeral of Princess Diana. Except: it wasn’t. This was The Funeral of Diana, Princess of Wales 2.0, a re-enactment hosted by The White Hotel in September 2018. And once the cortège reached the club, things got weirder. Inside, there was a crashed VW Polo car. The room’s... The post Decades: Celebrating the Influence of Salford’s The White Hotel appeared first on The Quietus .",
+          "categories": [
+            "Black Sky Thinking"
+          ],
+          "author": "John Doran"
+        },
+        {
+          "title": "Lael Neale – As Killers Do",
+          "link": "https://thequietus.com/quietus-reviews/lael-neale-as-killers-do-review/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/lael-neale-as-killers.avif",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "Lael Neale As Killers Do The American musician's latest keeps the sound light, even when the vibe is dark As Killers Do by Lael Neale It feels like Lael Neale is trying to throw us off the trail from the outset of As Killers Do. Neither the title track nor the album as a whole are as sinister as implied, but the slyness of that misdirection leaves a mark across the album. What unfolds instead across her fifth album is something more reflective, to the point of existentialism, combined with a scrappy energy and a healthy dose of irreverence. As Killers Do is notable because of Neale’s understanding of tension. Every song has a counterweight to balance it out, whether singing about over medication with... The post Lael Neale – As Killers Do appeared first on The Quietus .",
+          "categories": [
+            "Reviews"
+          ],
+          "author": "Robert Barry"
+        },
+        {
+          "title": "What the Western Music Press has got wrong about Afrobeats",
+          "link": "https://thequietus.com/opinion-and-essays/black-sky-thinking/afrobeats-2026/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Afrobeats-700x466.png",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Mary Chiney talks us through a dramatic year for a genre which is doing better than ever domestically, while being declared dead and buried in the Western press Somewhere around May, the obituaries started. The Guardian ran a report asking whether African pop could find its way back to global success, which is the type of question you only ask when you have decided you already know the answer. A marketing manager named Motolani Alake supplied the line everyone quoted afterwards: \"Nobody knows what works, and that is causing a lot of panic.\" Joey Akan, a journalist who has covered this industry from inside Lagos longer than most, spent the year cataloguing the retreat, reporting on labels cutting rosters, offices going... The post What the Western Music Press has got wrong about Afrobeats appeared first on The Quietus .",
+          "categories": [
+            "Black Sky Thinking"
+          ],
+          "author": "John Doran"
+        },
+        {
+          "title": "Defying Gravity: Asia Menor Interviewed",
+          "link": "https://thequietus.com/interviews/asia-minor-interview/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/2-700x466.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Before the Chilean post-hardcore outliers fly, they have an awful lot to share with Cal Cashin. Band portraits by Nicolas Molina Vaho by Asia Menor “It’s just one battle after another,” Asia Menor frontman Jorge Scheuermann says, his deep voice accompanied by the din of the departure gate at Santiago Airport. “Every new policy feels like political revenge, almost. It’s really childish and stupid.” It’s eight months since his country, Chile, inaugurated the far-right president José Kast, and many – including its young artists, who had started to thrive under previous progressive president Gabriel Boric – are already feeling the crush. “In terms of social welfare, health, and education, we’re taking huge steps back,” Scheuermann continues. “And they treat the arts, and... The post Defying Gravity: Asia Menor Interviewed appeared first on The Quietus .",
+          "categories": [
+            "A Quietus Interview"
+          ],
+          "author": "John Doran"
+        },
+        {
+          "title": "Inturist – Beige",
+          "link": "https://thequietus.com/quietus-reviews/inturist-beige-review/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/inturist-beige.avif",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Inturist Beige Nomadic Russian exile Jenya Gorbunov finds a peculiar homeliness in the warmth of 70s-style production techniques Beige by Inturist The wanderer Jenya Gorbunov returns. Gorbunov’s life has proved nomadic since Russia’s brutal invasion of Ukraine. His music has since then mirrored his status and proved somewhat otherworldly, but always fascinating. Forgive what may sound like an oxymoron, but Beige positively drips with atmosphere, though the music’s charming inscrutability begins to slip as the record progresses. It is a beautiful album full of beguiling arrangements. Opener ‘Oil’ is a gem of a song, a simple melody combined with a hatful of quirky patterns and late-70s ticks and eccentricities, redolent of Talking Heads or Invisible Girls records. The title track is amusing and pithy. ‘Anapa’... The post Inturist – Beige appeared first on The Quietus .",
+          "categories": [
+            "Reviews"
+          ],
+          "author": "Robert Barry"
+        },
+        {
+          "title": "Gordan – Gastarbeiter",
+          "link": "https://thequietus.com/quietus-reviews/gordan-gastarbeiter-review/",
+          "imageUrl": "https://thequietus.com/app/uploads/2026/11/gordan-gastarbeiter.avif",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Gordan Gastarbeiter Memefied turbofolk and Serbian ballads with metallic percussion – could this trio of Guido Möbius, Andi Stecher and Svetlana Spajić be the Balkan Can? Gastarbeiter by Gordan The term ‘Gastarbeiter’ became widespread in West Germany in the 1960s, describing workers arriving from countries such as Italy, Greece, Turkey, Yugoslavia and Morocco. Sometimes they stayed for just a few months, sometimes for several years, which imperceptibly turned into a lifetime. Emigration brought with it the promise of financial comfort, but also emotional distress. Money, cars and houses built in their hometowns were symbols of success, but behind them often lay loneliness, separation and a longing for what they had left behind. The Austrian-German-Serbian trio Gordan, comprising Guido Möbius, Andi Stecher and Svetlana Spajić, dedicates its... The post Gordan – Gastarbeiter appeared first on The Quietus .",
+          "categories": [
+            "Reviews"
+          ],
+          "author": "Robert Barry"
+        },
         {
           "title": "tQ’s Subscriber Playlist for November is Here!",
           "link": "https://thequietus.com/subscriber-area/monthly-playlists/your-november-playlist-is-here/",
@@ -537,94 +615,6 @@
             "News",
             "Artificial Intelligence",
             "TIDAL"
-          ],
-          "author": "Christian Eede"
-        },
-        {
-          "title": "Supersonic Reveals First Acts Playing 2027 Edition",
-          "link": "https://thequietus.com/news/supersonic-reveals-first-acts-playing-2027-lineup/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/ShuddertoThink_bySethOlenick_9-990000079e04513c-700x466.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-24",
-          "description": "Shudder To Think and La Tène are among those lined up to play the Birmingham event next year Shudder To Think, photo by Seth Olenick Supersonic has shared the first lineup announcement for its 2027 edition next spring. Veteran Washington D.C. punk and post-hardcore band Shudder To Think, who've newly reformed, will head up the lineup, while French-Swiss tQ favourites La Tène are also lined up to play the Birmingham festival. The lineup announcement also takes in experimental black metal group Genital Shame; hardcore duo Iron Lung; noise rock trio Rhododendron; hardcore band Nekra; Rocket Recordings affiliates Pharaoh Overlord; Jerusalem In My Heart's Radwan Ghazi Moumneh performing with French multi-instrumentalist Frédéric D. Oberland; and Thee Silver Mt. Zion's Jessica Moss. Next year's Supersonic will be a... The post Supersonic Reveals First Acts Playing 2027 Edition appeared first on The Quietus .",
-          "categories": [
-            "News",
-            "La Tène",
-            "Shudder To Think",
-            "Supersonic"
-          ],
-          "author": "Christian Eede"
-        },
-        {
-          "title": "Posthumous D’Angelo Song Released on Grand Theft Auto VI Soundtrack",
-          "link": "https://thequietus.com/news/posthumous-dangelo-song-released-on-grand-theft-auto-vi-soundtrack/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Screenshot-2026-11-24-at-15.51.33-700x466.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-24",
-          "description": "The late artist approved use of the song in the long-anticipated game before his death last year A previously unreleased song by D'Angelo has been released as a standalone single after it appeared in the soundtrack for the much-anticipated new game Grand Theft Auto VI. 'Kamikazi' features among the list of tracks that can be heard on the Gilles Peterson-hosted Worldwide FM within the game. \"Michael approved this track in its current form in November of 2024 to be released as part of Grand Theft Auto VI,” the late artist's brother, Luther Archer Jr, said in a statement. \"He was a tremendous admirer of Rockstar Games and a past collaborator of theirs. He was enthusiastic (to say the least) to have this... The post Posthumous D’Angelo Song Released on Grand Theft Auto VI Soundtrack appeared first on The Quietus .",
-          "categories": [
-            "News",
-            "D'Angelo",
-            "Grand Theft Auto VI"
-          ],
-          "author": "Christian Eede"
-        },
-        {
-          "title": "Rockfort! French Music for November, Reviewed by David McKenna",
-          "link": "https://thequietus.com/quietus-reviews/quietus-international/best-new-french-music-review-saravah-elizabeth-vogler-omerta-ino-casablanca/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/ALBUM-02-700x466.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-24",
-          "description": "In his final French dispatch of 2026, David McKenna examines the pioneering legacy of the Saravah label as it turns 60 under bittersweet circumstances, and presents 10 essential new records from folk to hip hop Elizabeth Vogler and donkey friends by Albane Barrau 2026 marks 60 years since the founding of the Saravah label, but the festivities have been bittersweet since it has also been 10 years since the death of its founder Pierre Barouh. Not only that but earlier this year Areski, an essential part of the Saravah family and Brigitte Fontaine’s partner, died at the age of 86. What remains, though, is a still-vital legacy that is being celebrated through three reissues: Fontaine and Areski’s sui generis masterwork Comme À... The post Rockfort! French Music for November, Reviewed by David McKenna appeared first on The Quietus .",
-          "categories": [
-            "The Quietus International"
-          ],
-          "author": "John Doran"
-        },
-        {
-          "title": "Phillip Golub – Loop 8/9",
-          "link": "https://thequietus.com/quietus-reviews/philip-golub-loop-8-9-review/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/olub-loop-89.avif",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-24",
-          "description": "Phillip Golub Loop 8/9 Stripping music back to a bare minimum, the Brooklyn composer explores the tiny transformations that take place when human hands repeat the same musical activity again and again and again Loop 8/9 by Phillip Golub Over the last few years Brooklyn keyboardist, composer and bandleader Phillip Golub has emerged as a major figure straddling the worlds of jazz, experimental and contemporary practice, in part, by refusing to compartmentalise his various interests within sacrosanct projects. Earlier this year he released Partisan Ship (Berthold), a wild album that reinforced his contributions to an evolving jazz trend incorporating microtonality or different tuning systems, as every track was composed using a different tuning. Yet Golub set those experiments within pithy themes and buoyant grooves,... The post Phillip Golub – Loop 8/9 appeared first on The Quietus .",
-          "categories": [
-            "Reviews"
-          ],
-          "author": "Robert Barry"
-        },
-        {
-          "title": "Overmono Share Five Tracks Made for Grand Theft Auto VI Soundtrack",
-          "link": "https://thequietus.com/news/overmono-share-five-tracks-made-for-grand-theft-auto-vi-soundtrack/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/Overmono-700x466.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-23",
-          "description": "The UK duo shared score duties with Justice for the much-anticipated game Overmono have shared five original tracks that they made for the widely anticipated new game Grand Theft Auto VI. Last week, it emerged that the UK duo had provided the additional score for the game, with Justice handling the bulk of the original soundtrack. Overmono were behind the pause music composition, which has become an early favourite of those playing the game, while they also made songs for other challenges and parts of the map. The duo's previously released songs 'Even Angels Ghost' and 'Good Lies' also feature on one of the game's radio stations, the PinkPantheress and The Dare-hosted Stockyard FM. Their five songs for the Grand Theft Auto VI... The post Overmono Share Five Tracks Made for Grand Theft Auto VI Soundtrack appeared first on The Quietus .",
-          "categories": [
-            "News",
-            "Grand Theft Auto VI",
-            "Overmono"
-          ],
-          "author": "Christian Eede"
-        },
-        {
-          "title": "Portishead Remove Music from Streaming Services in Israel",
-          "link": "https://thequietus.com/news/portishead-remove-music-from-streaming-services-in-israel/",
-          "imageUrl": "https://thequietus.com/app/uploads/2026/11/portishead-700x466.webp",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-23",
-          "description": "They're seemingly the latest band to join the No Music For Genocide campaign Portishead's back catalogue has been made unavailable on streaming platforms in Israel. The band's three studio albums – Dummy, Portishead and Third – and other material can no longer be streamed in the country on Spotify, Apple Music or the band's official YouTube channel, Israeli newspaper Haaretz reported. Some of the tracks are still available in the country via compilations, while Beth Gibbons' solo work and Geoff Barrow's music with Beak>> continues to be up for streaming. Portishead haven't publicly commented on the removal of their music from streaming in Israel, but it seems they're the latest act to join the No Music For Genocide campaign, which encourages artists to... The post Portishead Remove Music from Streaming Services in Israel appeared first on The Quietus .",
-          "categories": [
-            "News",
-            "No Music For Genocide",
-            "Palestine",
-            "Portishead"
           ],
           "author": "Christian Eede"
         }
@@ -1144,12 +1134,116 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 108,
+      "ms": 190,
       "error": null,
-      "fetchedAt": "2026-12-01T01:11:48.819Z",
-      "lastOkAt": "2026-12-01T01:11:48.819Z",
+      "fetchedAt": "2026-12-02T10:12:58.952Z",
+      "lastOkAt": "2026-12-02T10:12:58.952Z",
       "itemCount": 29,
       "items": [
+        {
+          "title": "o\\i",
+          "link": "https://pitchfork.com/reviews/albums/peter-gabriel-o-i/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0ef6c764376ba40c473968/master/pass/Peter%20Gabriel%20o:i.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "The art-rocker’s 80-minute follow-up to 2023’s i/o could use some editing, but its best moments reveal an artist still driven by a restless intellectual curiosity.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Brad Sanders"
+        },
+        {
+          "title": "MonstersUnderMyBed",
+          "link": "https://pitchfork.com/reviews/albums/tay-k-monstersundermybed/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0f226420c959d5caa7ef58/master/pass/Tay-K%20-%20#MonstersUnderMyBed%20album%20art.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "In 2017, “The Race” made teenage fugitive Tay-K a star. Now serving 80 years for murder, he returns with a new album that bleakly suggests the mature rapper he could have become.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Samuel Hyland"
+        },
+        {
+          "title": "Cloch ‘s Claí",
+          "link": "https://pitchfork.com/reviews/albums/tra-phaidin-cloch-s-clai/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0ede84bec8cbde96e5daf7/master/pass/Tra%CC%81%20Pha%CC%81idi%CC%81n%20-%20Cloch%20%E2%80%98s%20Clai%CC%81.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "Inspired by a satirical novel by Flann O’Brien, the Irish band’s folk-inspired post-rock mounts a spirited defense of the Irish language amid the country’s crises of housing and overtourism.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Matthew Blackwell"
+        },
+        {
+          "title": "Dark Realities for the Quasi-Angelic",
+          "link": "https://pitchfork.com/reviews/albums/torture-methods-dark-realities-for-the-quasi-angelic/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0f168a6bf32781faaf89a0/master/pass/Torture%20Methods-Dark%20Realities%20for%20the%20Quasi-Angelic.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "Grant Chapman’s second album targets the gloomy overlap between black metal and UK garage, with abstract electronic tracks equally suited for dancing and contemplating ritual sacrifice.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Sadie Sartini Garner"
+        },
+        {
+          "title": "Unusua",
+          "link": "https://pitchfork.com/reviews/albums/toro-y-moi-unusua/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0dacabef3d360cb295fefc/master/pass/Toro%20y%20Moi%20-%20Unusua.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "The shapeshifting indie musician changes tack yet again, swapping his habitual stylistic markers—psych pop, emo rap, low-key dance bangers—for synth-heavy ambient and sentimental piano.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Larry Fitzmaurice"
+        },
+        {
+          "title": "From the Land",
+          "link": "https://pitchfork.com/reviews/albums/sob-x-rbe-from-the-land/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0daff5a40c6b816d9190ac/master/pass/SOB%20X%20RBE%20-%20From%20the%20Land%20album%20art.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Now working as a trio, the Bay Area group returns with a new album that injects the hard-nosed raps and springy electro basslines with a dose of smooth R&B.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Stephen Kearse"
+        },
+        {
+          "title": "The Universal Bubba",
+          "link": "https://pitchfork.com/reviews/albums/willi-carlisle-the-universal-bubba/",
+          "imageUrl": "https://media.pitchfork.com/photos/6aff502b104cac284ab81c57/master/pass/Willi%20Carlisle%20-%20The%20Universal%20Bubba%20album%20art.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Produced by Tyler Childers, the 17-track album from the Midwestern songwriter is a vivid set of radical folk music full of empathy, humor, and defiant visions of building something better.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Grayson Haver Currin"
+        },
+        {
+          "title": "Mass Appeal",
+          "link": "https://pitchfork.com/reviews/albums/uniiqu3-mass-appeal/",
+          "imageUrl": "https://media.pitchfork.com/photos/6b0dc9c3c185940fa89bcce3/master/pass/UNIIQU3%20-%20Mass%20Appeal%20album%20art.jpg",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "The reigning queen of Jersey club celebrates elite status with an airline-themed album that considers her work as a hub for the genre’s global expansion.",
+          "categories": [
+            "Reviews / Albums"
+          ],
+          "author": "Jesse Dorris"
+        },
         {
           "title": "you made me / skin on linen",
           "link": "https://pitchfork.com/reviews/albums/piss-you-made-me-skin-on-linen/",
@@ -1422,110 +1516,6 @@
             "Reviews / Albums"
           ],
           "author": "Cameron Cook"
-        },
-        {
-          "title": "Everyday, Everything Is at Stake",
-          "link": "https://pitchfork.com/reviews/albums/thoom-everyday-everything-is-at-stake/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afdf3c59bf886ff7ea6b1a4/master/pass/Thoom%20-%20Everyday,%20Everything%20Is%20at%20Stake%20album%20art.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-19",
-          "description": "Combining hyperpop production and Arabic instrumentation, the Los Angeles-based singer’s debut finds a dramatic and unexpectedly organic expression of feeling.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Harry Tafoya"
-        },
-        {
-          "title": "U, Me & My Ego (Deluxe)",
-          "link": "https://pitchfork.com/reviews/albums/chxrry-u-me-and-my-ego-deluxe/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afc7b2c169506d236d4fd0c/master/pass/Chxrry%20-%20U%20Me%20&amp;%20My%20Ego%20album%20art.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-18",
-          "description": "The Toronto singer caps her breakout year with a deluxe edition of her debut, a potent blend of 2010s R&B glam, sticky synth-pop, and heroic self-hype.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Tatiana Lee Rodriguez"
-        },
-        {
-          "title": "An Exchange of Information",
-          "link": "https://pitchfork.com/reviews/albums/oso-oso-an-exchange-of-information/",
-          "imageUrl": "https://media.pitchfork.com/photos/6a96de8259fd204d41fb1ead/master/pass/Oso-Oso-An-Exchange-of-Information.jpeg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-18",
-          "description": "On his sixth album, Jade Lilitri reckons with a crowded mind, a shortened attention span, and the dream of better days ahead in a set of jittery emo and power-pop songs.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Grace Robins-Somerville"
-        },
-        {
-          "title": "Beginningless",
-          "link": "https://pitchfork.com/reviews/anna-butterss-john-raymond-ben-lumsdaine-beginningless/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afc76081d2cc6cf817b3c09/master/pass/Anna%20Butterss,%20John%20Raymond,%20Ben%20Lumsdaine%20-%20Beginningless.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-18",
-          "description": "A group with ties to SML and Jeff Parker’s ETA IVtet puts an atmospheric spin on the classic bass/drums/horn trio format, using subtle electronic detailing to play up the music’s shifting textures.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Rae-Aila Crumble"
-        },
-        {
-          "title": "40 Acres",
-          "link": "https://pitchfork.com/reviews/albums/camden-malik-40-acres/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afc7fb8ab102c59817a9644/master/pass/Camden%20Malik%2040%20Acres.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-18",
-          "description": "The DMV-based rapper spotlights his community and his loose, nonchalant flow on a breezy new project, executive-produced by MIKE and Surf Gang’s Elipropperr.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Oba Awolowo"
-        },
-        {
-          "title": "Legendary Love",
-          "link": "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afb1ec6a9d568336bb37310/master/pass/Snoh%20Aalegra-Legendary%20Love.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-17",
-          "description": "On her most ambitious release yet, the Swedish Iranian R&B singer channels the Minneapolis sound in a set of slinky, decadent compositions about unfulfilled longing.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Vrinda Jagota"
-        },
-        {
-          "title": "No Skill Comedy Mind Reading",
-          "link": "https://pitchfork.com/reviews/albums/aaron-dilloway-no-skill-comedy-mind-reading/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afb330d5e0eb4442fcb4119/master/pass/Aaron%20Dilloway%20-%20No%20Skill%20Comedy%20Mind%20Reading.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-17",
-          "description": "A sense of creepy unease permeates the Ohio noise veteran’s latest album, in which funny ha-ha is never far from funny uh-oh.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Matthew Blackwell"
-        },
-        {
-          "title": "history is not woven by innocent hands",
-          "link": "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/",
-          "imageUrl": "https://media.pitchfork.com/photos/6afb25f8e30a1ace7e9fa1fc/master/pass/cute-history%20is%20not%20woven%20by%20innocent%20hands.jpg",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-11-17",
-          "description": "On its first album, the Canadian quartet hones its apocalyptic sludgegaze to reflect our unforgiving world and the psychological turmoil it foments.",
-          "categories": [
-            "Reviews / Albums"
-          ],
-          "author": "Stuart Berman"
         }
       ]
     },
@@ -1542,12 +1532,27 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 233,
+      "ms": 534,
       "error": null,
-      "fetchedAt": "2026-12-01T01:11:48.819Z",
-      "lastOkAt": "2026-12-01T01:11:48.819Z",
+      "fetchedAt": "2026-12-02T10:12:58.952Z",
+      "lastOkAt": "2026-12-02T10:12:58.952Z",
       "itemCount": 40,
       "items": [
+        {
+          "title": "Album Of The Week: King Gizzard & The Lizard Wizard Entropy",
+          "link": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/",
+          "imageUrl": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/11/King-Gizzard-Entropy.jpeg?w=564",
+          "embedId": "",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "The post Album Of The Week: King Gizzard & The Lizard Wizard <em>Entropy</em> appeared first on Stereogum .",
+          "categories": [
+            "Album Of The Week",
+            "Reviews",
+            "King Gizzard & The Lizard Wizard"
+          ],
+          "author": "Tom Breihan"
+        },
         {
           "title": "Album Of The Week: Star’s Revenge Star’s Revenge II",
           "link": "https://stereogum.com/2520760/album-of-the-week-stars-revenge-stars-revenge-ii/reviews/album-of-the-week/",
@@ -2173,21 +2178,6 @@
             "Wet Leg"
           ],
           "author": "Tom Breihan"
-        },
-        {
-          "title": "Album Of The Week: deathcrash Somersaults",
-          "link": "https://stereogum.com/2490127/album-of-the-week-deathcrash-somersaults/reviews/album-of-the-week/",
-          "imageUrl": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/02/Deathcrash-Somersaults.jpg?w=564",
-          "embedId": "",
-          "audioSrc": "",
-          "pubDate": "2026-02-24",
-          "description": "The post Album Of The Week: deathcrash <em>Somersaults</em> appeared first on Stereogum .",
-          "categories": [
-            "Album Of The Week",
-            "Reviews",
-            "deathcrash"
-          ],
-          "author": "Abby Jones"
         }
       ]
     },
@@ -2204,12 +2194,34 @@
       "status": "ok",
       "httpStatus": 200,
       "attempts": 1,
-      "ms": 210,
+      "ms": 298,
       "error": null,
-      "fetchedAt": "2026-12-01T01:11:48.819Z",
-      "lastOkAt": "2026-12-01T01:11:48.819Z",
+      "fetchedAt": "2026-12-02T10:12:58.952Z",
+      "lastOkAt": "2026-12-02T10:12:58.952Z",
       "itemCount": 15,
       "items": [
+        {
+          "title": "Fine - Jazz dreams ALBUM REVIEW",
+          "link": "https://www.youtube.com/watch?v=aUbQARG1nPc",
+          "imageUrl": "https://i2.ytimg.com/vi/aUbQARG1nPc/hqdefault.jpg",
+          "embedId": "aUbQARG1nPc",
+          "audioSrc": "",
+          "pubDate": "2026-12-02",
+          "description": "Listen: https://finefinefinefine.bandcamp.com/album/jazz-dreams Jazz dreams leaves something to be desired, except its handful of excellent highlights. Other reviews: https://www.youtube.com/playlist?list=PLP4CSgl7K7orSnEBkcBRqI5fDgKSs5c8o =================================== Subscribe: http://bit.ly/1pBqGCN Patreon: https://www.patreon.com/theneedledrop Official site: http://theneedledrop.com Twitter: http://twitter.com/theneedledrop Instagram: https://www.instagram.com/afantano TikTok: https://www.tiktok.com/@theneedletok TND Twitch: https://www.twitch.tv/theneedledrop Videos edited by Jeremy and Anthony / posted by austen =================================== FAV TRACKS: IF YOU WANNA COME DOWN, I COULD, EVERYTHING IN THE SHADE, MUCH TO SAY LEAST FAV TRACK: ANY MINUTE FINE - JAZZ DREAMS / 2026 / ESCHO / HYPNAGOGIC POP, SINGER-SONGWRITER 6/10 Y'all know this is just my opinion, right?",
+          "categories": [],
+          "author": "theneedledrop https://www.youtube.com/channel/UCt7fwAhXDy3oNFTAzF2o8Pw"
+        },
+        {
+          "title": "Molly Santana - Black Punk ALBUM REVIEW",
+          "link": "https://www.youtube.com/watch?v=eodqBzuS_HI",
+          "imageUrl": "https://i2.ytimg.com/vi/eodqBzuS_HI/hqdefault.jpg",
+          "embedId": "eodqBzuS_HI",
+          "audioSrc": "",
+          "pubDate": "2026-12-01",
+          "description": "Listen: https://www.youtube.com/watch?v=yCzWP58dqTc As far as 2026 rage releases go, Black Punk is actually not that bad. More rap reviews: https://www.youtube.com/playlist?list=PLP4CSgl7K7ormBIO138tYonB949PHnNcP =================================== Subscribe: http://bit.ly/1pBqGCN Patreon: https://www.patreon.com/theneedledrop Official site: http://theneedledrop.com Twitter: http://twitter.com/theneedledrop Instagram: https://www.instagram.com/afantano TikTok: https://www.tiktok.com/@theneedletok TND Twitch: https://www.twitch.tv/theneedledrop Videos edited by Jeremy and Anthony / posted by austen =================================== FAV TRACKS: BLACK BANDANA, SAILIN' ON, BLACKS ON BLACKS LEAST FAV TRACK: DRESSED TO KILL // PAIN IS BEAUTY MOLLY SANTANA - BLACK PUNK / 2026 / EPIC / RAGE 5/10 Y'all know this is just my opinion, right?",
+          "categories": [],
+          "author": "theneedledrop https://www.youtube.com/channel/UCt7fwAhXDy3oNFTAzF2o8Pw"
+        },
         {
           "title": "Conway the Machine - OTIS ALBUM REVIEW",
           "link": "https://www.youtube.com/watch?v=_UwAwTU2LYM",
@@ -2352,65 +2364,11 @@
           "description": "#music #thestrokes #rock #musicvideo #reaction",
           "categories": [],
           "author": "theneedledrop https://www.youtube.com/channel/UCt7fwAhXDy3oNFTAzF2o8Pw"
-        },
-        {
-          "title": "A Perfect Interview with Anthony Fantano",
-          "link": "https://www.youtube.com/watch?v=fXRfHhWrJVg",
-          "imageUrl": "https://i3.ytimg.com/vi/fXRfHhWrJVg/hqdefault.jpg",
-          "embedId": "fXRfHhWrJVg",
-          "audioSrc": "",
-          "pubDate": "2026-11-10",
-          "description": "Introducing A Perfect Interview with Anthony Fantano, the only show featuring perfect conversations with the musicians who matter today. A production from The Needle Drop and Talkhouse. 1st episode featuring Jane Remover coming soon. TRAILER CREDITS: ON-CAMERA TALENT: Anthony Fantano, Jane Remover PRODUCED BY: Emilie Friedlander, Drew Millard, Sam Blumenfeld DIRECTED BY: Conner Schuurmans, Sam Blumenfeld WRITTEN BY: Anthony Fantano, Drew Millard, Sam Blumenfeld, Emilie Friedlander DIRECTOR OF PHOTOGRAPHY & GAFFER: Conner Schuurmans CAMERA OPERATORS: William Kenton, Thomas Huerta, Steven Zambon EDITOR: Zach Galsky SET DESIGN CONSULTING: Isa Castro-Cota, Lindsey Lieberman COLORIST: Steven Zambon GRAPHIC DESIGN: Michael Quick ORIGINAL THEME MUSIC: Andrew Veres SOUND RECORDING, MIXING, AND ADDITIONAL MUSIC: Nick Fopeano Y'all know this is just my new interview show, right?",
-          "categories": [],
-          "author": "theneedledrop https://www.youtube.com/channel/UCt7fwAhXDy3oNFTAzF2o8Pw"
-        },
-        {
-          "title": "Wolves in the Throne Room - Estuary ALBUM REVIEW",
-          "link": "https://www.youtube.com/watch?v=ZD4mD0Jhuuc",
-          "imageUrl": "https://i3.ytimg.com/vi/ZD4mD0Jhuuc/hqdefault.jpg",
-          "embedId": "ZD4mD0Jhuuc",
-          "audioSrc": "",
-          "pubDate": "2026-11-10",
-          "description": "Listen: https://wolvesinthethroneroom.bandcamp.com/album/estuary-north-america-edition Wolves' best since Celestial Lineage. More metal reviews: https://www.youtube.com/playlist?list=PLP4CSgl7K7orAG2zKtoJKnTt_bAnLwTXo =================================== Subscribe: http://bit.ly/1pBqGCN Patreon: https://www.patreon.com/theneedledrop Official site: http://theneedledrop.com Twitter: http://twitter.com/theneedledrop Instagram: https://www.instagram.com/afantano TikTok: https://www.tiktok.com/@theneedletok TND Twitch: https://www.twitch.tv/theneedledrop Videos edited by Jeremy and Anthony / posted by austen =================================== FAV TRACKS: KNIGHTS OF TIAMAT; FORETOLD IN REFLECTIONS; THE ORCA CLIFFS; WRETCHED SPIRITS, LAND OF LIGHT LEAST FAV TRACK: GHOSTS AMONG THE OBELISKS WOLVES IN THE THRONE ROOM - ESTUARY / 2026 / CENTURY MEDIA, RELAPSE / ATMOSPHERIC BLACK METAL 8/10 https://theneedledrop.com/loved-list/2026/ Y'all know this is just my opinion, right?",
-          "categories": [],
-          "author": "theneedledrop https://www.youtube.com/channel/UCt7fwAhXDy3oNFTAzF2o8Pw"
         }
       ]
     }
   ],
   "enrichment": {
-    "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/": {
-      "artist": "Snoh Aalegra",
-      "album": "Legendary Love"
-    },
-    "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/": {
-      "artist": "cute",
-      "album": "history is not woven by innocent hands"
-    },
-    "https://pitchfork.com/reviews/albums/aaron-dilloway-no-skill-comedy-mind-reading/": {
-      "artist": "Aaron Dilloway",
-      "album": "No Skill Comedy Mind Reading"
-    },
-    "https://pitchfork.com/reviews/albums/chxrry-u-me-and-my-ego-deluxe/": {
-      "artist": "Chxrry",
-      "album": "U, Me & My Ego (Deluxe)"
-    },
-    "https://pitchfork.com/reviews/anna-butterss-john-raymond-ben-lumsdaine-beginningless/": {
-      "artist": "Anna Butterss / John Raymond / Ben Lumsdaine",
-      "album": "Beginningless"
-    },
-    "https://pitchfork.com/reviews/albums/oso-oso-an-exchange-of-information/": {
-      "artist": "Oso Oso",
-      "album": "An Exchange of Information"
-    },
-    "https://pitchfork.com/reviews/albums/camden-malik-40-acres/": {
-      "artist": "Camden Malik",
-      "album": "40 Acres"
-    },
-    "https://pitchfork.com/reviews/albums/thoom-everyday-everything-is-at-stake/": {
-      "artist": "Thoom",
-      "album": "Everyday, Everything Is at Stake"
-    },
     "https://pitchfork.com/reviews/albums/radie-peat-no-human-tongue-can-tell/": {
       "artist": "Radie Peat",
       "album": "No Human Tongue Can Tell"
@@ -2494,6 +2452,38 @@
     "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/": {
       "artist": "Real Bad Man / Fly Anakin",
       "album": "Bad Blade"
+    },
+    "https://pitchfork.com/reviews/albums/peter-gabriel-o-i/": {
+      "artist": "Peter Gabriel",
+      "album": "o\\i"
+    },
+    "https://pitchfork.com/reviews/albums/tra-phaidin-cloch-s-clai/": {
+      "artist": "Trá Pháidín",
+      "album": "Cloch ‘s Claí"
+    },
+    "https://pitchfork.com/reviews/albums/toro-y-moi-unusua/": {
+      "artist": "Toro y Moi",
+      "album": "Unusua"
+    },
+    "https://pitchfork.com/reviews/albums/torture-methods-dark-realities-for-the-quasi-angelic/": {
+      "artist": "Torture Methods",
+      "album": "Dark Realities for the Quasi-Angelic"
+    },
+    "https://pitchfork.com/reviews/albums/tay-k-monstersundermybed/": {
+      "artist": "Tay-K",
+      "album": "#MonstersUnderMyBed"
+    },
+    "https://pitchfork.com/reviews/albums/sob-x-rbe-from-the-land/": {
+      "artist": "SOB X RBE",
+      "album": "From the Land"
+    },
+    "https://pitchfork.com/reviews/albums/uniiqu3-mass-appeal/": {
+      "artist": "UNIIQU3",
+      "album": "Mass Appeal"
+    },
+    "https://pitchfork.com/reviews/albums/willi-carlisle-the-universal-bubba/": {
+      "artist": "Willi Carlisle",
+      "album": "The Universal Bubba"
     }
   }
 }

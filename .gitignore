@@ -10,3 +10,8 @@ Thumbs.db
 # 构建/回归过程中的临时产物
 index.html.tmp
 _build/cache.json.tmp
+data/radar.json.tmp
+
+# 历史个人素材目录（与本仓库代码无关，避免误提交；可随时手动移出目录）
+music project/
+Ivory LL/

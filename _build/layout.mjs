@@ -1,22 +1,12 @@
 /**
- * HTML 模板与页面布局生成器
+ * SONIC RADAR · Studio Edition HTML 骨架
  *
- * 本版修复/优化
- *  1. 全量 HTML 转义（标题/摘要/信源名来自第三方订阅，属不可信输入；
- *     旧版只替换了双引号，摘要直接内插到文本节点，存在注入面）。
- *  2. 产物体积瘦身：同一批搜索 URL 旧版在 data-links 与平台链接里各存一遍，
- *     封面 URL 存 3 份。现改为「一个 data-q + 基础 href，前端展开」，
- *     封面只出现 2 处（img.src + CSS 变量 --cover）。
- *  3. 流派 pill 由真实数据动态生成 —— 旧版固定 6 个 pill，
- *     而 66% 的条目落在「Alternative / Digging」桶里，任何 pill 都筛不到。
- *  4. 移除无效 UI：RYM / AOTY 在 97% 的卡片上恒为「-」，Best New Music 高亮
- *     因订阅源不含该标记而永不触发。改为展示可核验的「多源共识」与信源健康度。
- *  5. 信源健康度面板：明确标出失效/降级信源，不再把上周的旧快照伪装成「实时」。
+ * 融合四组真实参考网站的核心结构语言：
+ *  1. FREOCAST (freocast.net)           — 顶部全宽常驻广播播放条 + 简洁 Discover 导航 + 可折叠筛选抽屉 + 封面下 1px 细线标头
+ *  2. Space Between People              — 极度克制的留白与双行文字导航 + 标志性纯蓝细线衬线目录（List）与无噪画廊（Grid）
+ *  3. Visions du Réel                   — 纯白画布 + 瑞士原色信号点（朱红/钴蓝/纯黑）+ 零圆角直角比例
+ *  4. A Further Sea (Ivory LL)          — 左右垂直档案边框 rail + 高对比衬线 × 档案等宽数字
  */
-
-/* ------------------------------------------------------------------ *
- * 转义
- * ------------------------------------------------------------------ */
 
 export function esc(value) {
   return String(value ?? '')
@@ -27,337 +17,284 @@ export function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
-/** 用于 data-* 与 href：与 esc 相同，额外把换行压平 */
-const escAttr = (v) => esc(String(v ?? '').replace(/\s+/g, ' ').trim());
-
-/* ------------------------------------------------------------------ *
- * 页面
- * ------------------------------------------------------------------ */
-
-export function renderPage({ entries, cache, sources }) {
-  const getInitials = (str) => {
-    const s = String(str || '').trim();
-    if (!s) return 'SR';
-    const words = s.split(/\s+/);
-    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-    return (words[0][0] + words[1][0]).toUpperCase();
-  };
-
-  const sourceStatus = new Map((cache.sources || []).map((s) => [s.sourceId, s]));
-  const releases = entries.filter((e) => e.itemType === 'release');
-  const editorial = entries.filter((e) => e.itemType !== 'release');
-  const freshEntries = entries.filter((e) => e.isFresh);
-  const consensusEntries = entries.filter((e) => e.sourceCount > 1);
-  const playable = entries.filter((e) => e.embedId || e.audioSrc);
-
-  /* ---------------- 卡片 ---------------- */
-
-  const cardsHtml = entries.map((entry) => {
-    const initials = getInitials(entry.artist || entry.title);
-    const bgStyle = entry.coverGradient || 'linear-gradient(135deg, #1f1c2c 0%, #928dab 100%)';
-    const q = escAttr(`${entry.artist} ${entry.title}`.trim());
-    const searchString = escAttr(
-      [entry.title, entry.artist, entry.label, (entry.genres || []).join(' ')].filter(Boolean).join(' ')
-    );
-    const cover = entry.coverArt && entry.sourceOk !== false ? escAttr(entry.coverArt) : '';
-
-    const badgesHtml = (entry.sources || [])
-      .map((s) => {
-        const cls = String(s.sourceId || s.source || '').toLowerCase().replace(/[^a-z]/g, '');
-        const label = esc(`${s.source} · ${s.badge}`);
-        return `<span class="source-badge ${cls}" title="${escAttr(s.note || '')}">${label}</span>`;
-      })
-      .join('');
-
-    const genresHtml = (entry.genres || [])
-      .map((g) => `<span class="genre-tag">${esc(g)}</span>`)
-      .join('');
-
-    const linksHtml = [
-      ['original', 'Original ↗', entry.links?.original || '#', ''],
-      ['douban', '豆瓣 ↗', 'https://music.douban.com/subject_search', ' douban-link'],
-      ['bandcamp', 'Bandcamp ↗', 'https://bandcamp.com/search', ''],
-      ['spotify', 'Spotify ↗', 'https://open.spotify.com/search', ''],
-      ['youtube', 'YouTube ↗', 'https://www.youtube.com/results', '']
-    ]
-      .map(([, text, href, cls]) =>
-        `<a href="${escAttr(href)}" data-platform="${cls.includes('douban') ? 'douban' : text.split(' ')[0].toLowerCase()}" target="_blank" rel="noopener noreferrer" class="ext-link${cls}">${text}</a>`
-      )
-      .join('');
-
-    /* 评分区：只展示可核验的平台 */
-    let scoresHtml;
-    if (entry.itemType !== 'release' || !entry.scores) {
-      scoresHtml = `<div class="editorial-badge-bar"><span class="editorial-type-pill ${escAttr(entry.itemType)}">${esc(entry.itemTypeLabel || 'FEATURE')}</span><span class="editorial-note" title="${escAttr(entry.itemTypeNote || '')}">${esc(entry.itemTypeNote || '深度专栏（不计单一专辑评分）')}</span></div>`;
-    } else {
-      const s = entry.scores;
-      const p4k = s.pitchfork || {};
-      const tnd = s.fantano || {};
-      const db = s.douban || {};
-      // 只渲染已有评分的平台；全部未评时整行不出现（实测 94 张唱片里 63/84/91 个评分位是空的）
-      const rated = (x) => x.status && x.status !== 'unrated';
-      const pills = [
-        rated(p4k) &&
-          `<span class="score-pill pitchfork ${escAttr(p4k.status)}" title="Pitchfork: ${escAttr(p4k.label || '')}">` +
-          `<span class="score-label">P4K</span><span class="score-val">${esc(p4k.label || '—')}</span>` +
-          (p4k.bnm ? '<span class="score-extra">BNM</span>' : '') +
-          `</span>`,
-        rated(tnd) &&
-          `<span class="score-pill fantano ${escAttr(tnd.status)}" title="The Needle Drop: ${escAttr(tnd.label || '')}">` +
-          `<span class="score-label">TND</span><span class="score-val">${esc(tnd.label || '—')}</span></span>`,
-        rated(db) &&
-          `<a href="${escAttr(entry.links?.original || '#')}" target="_blank" rel="noopener noreferrer" class="score-pill douban ${escAttr(db.status)}" title="${escAttr(db.tooltip || '')}">` +
-          `<span class="score-label">豆瓣</span><span class="score-val">${esc(db.label || '')}</span></a>`
-      ].filter(Boolean);
-      scoresHtml = pills.length
-        ? `<div class="scores-bar" title="已核验的平台评分 · 未接入的平台不展示虚假数值">${pills.join('')}</div>`
-        : '';
-    }
-
-    // 无摘要就不占位：34 张卡原先各多出一行「未推送摘要」的斜体说明
-    const summaryHtml = entry.summary ? `<p class="card-summary">${esc(entry.summary)}</p>` : '';
-
-    const metaLine = [
-      `<span class="live-date-pill">${esc(entry.releaseDate || 'DATE N/A')}</span>`,
-      `<span>${esc(entry.label || 'Editorial Pick')}</span>`
-    ].join('');
-
-    const artistHtml = entry.artist
-      ? `<div class="card-artist${entry.artistConfidence === 'unknown' || entry.artistConfidence === 'guessed' ? ' low-confidence' : ''}"${entry.artistConfidence === 'guessed' ? ' title="艺人名由标题推断，可能不准确"' : ''}>${esc(entry.artist)}</div>`
-      : '';
-
-    const playable = Boolean(entry.embedId || entry.audioSrc);
-
-    return (
-      `<article class="release-card${entry.sourceCount > 1 ? ' highlight' : ''}" ` +
-      `data-cat="${escAttr(entry.category)}" data-type="${escAttr(entry.itemType)}" ` +
-      `data-genres="${escAttr((entry.genres || []).join('|').toLowerCase())}" ` +
-      `data-db="${escAttr(entry.scores?.douban?.status || 'none')}" ` +
-      `data-fresh="${entry.isFresh ? 1 : 0}" data-src-count="${entry.sourceCount || 1}" ` +
-      `data-orig="${escAttr(entry.links?.original || '')}" data-q="${q}" ` +
-      `data-embed="${escAttr(entry.embedId || '')}" data-audio="${escAttr(entry.audioSrc || '')}" ` +
-      `data-search="${searchString}">` +
-      `<div class="card-top">` +
-      `<div class="cover-sleeve"${playable ? ` role="button" tabindex="0" aria-label="试听 ${escAttr(entry.title)}"` : ''}${cover ? ` style="--cover:url('${cover}')"` : ''}>` +
-      `<div class="sleeve-jacket" style="background:${escAttr(bgStyle)};">` +
-      (cover
-        ? `<img src="${cover}" alt="${escAttr(entry.title)}" class="sleeve-cover-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
-        : '') +
-      `<span class="sleeve-initials">${esc(initials)}</span>` +
-      `</div>` +
-      `<div class="vinyl-disc"><div class="vinyl-center-label"></div></div>` +
-      `</div>` +
-      `<div class="card-info">` +
-      `<h3 class="card-title" title="${escAttr(entry.title)}">${esc(entry.title)}</h3>` +
-      artistHtml +
-      `<div class="card-meta-line">${metaLine}</div>` +
-      `</div></div>` +
-      `<div class="source-badges">${badgesHtml}</div>` +
-      scoresHtml +
-      summaryHtml +
-      (genresHtml ? `<div class="genre-tags">${genresHtml}</div>` : '') +
-      `<div class="card-actions">` +
-      // 没有真实音源的卡片不放试听键：点了也只会得到一句「无音源」，平台直链已在右侧
-      (playable
-        ? `<button class="play-preview-btn" type="button"><span>▶</span> <span data-i18n="btn_preview">试听 Preview</span></button>`
-        : '') +
-      `<div class="platform-links">${linksHtml}</div>` +
-      `</div>` +
-      `</article>`
-    );
-  }).join('\n');
-
-  /* ---------------- 实时电波流（仅新鲜条目） ---------------- */
-
-  const streamSource = freshEntries.length ? freshEntries : entries;
-  const streamItemsHtml = streamSource
-    .slice(0, 20)
-    .map((item) => {
-      const st = sourceStatus.get(item.primarySourceId);
-      return (
-        `<div class="stream-item">` +
-        `<div class="stream-item-top">` +
-        `<span class="stream-source-tag">${esc(st?.badge || item.label)}</span>` +
-        `<span class="stream-date">${esc(item.releaseDate || '')}</span>` +
-        `</div>` +
-        `<a href="${escAttr(item.links?.original || '#')}" target="_blank" rel="noopener noreferrer" class="stream-link">${esc(item.title)}</a>` +
-        `</div>`
-      );
-    })
-    .join('\n');
-
-  /* ---------------- 动态流派 pill ---------------- */
-
-  const genreCount = {};
-  for (const e of releases) for (const g of e.genres || []) genreCount[g] = (genreCount[g] || 0) + 1;
-  const genrePills = [
-    [`<button class="pill-btn active" data-genre="all" type="button" data-i18n="genre_all">全部流派</button>`],
-    Object.entries(genreCount)
-      .sort((a, b) => b[1] - a[1])
-      .map(([g, n]) => `<button class="pill-btn" data-genre="${escAttr(g.toLowerCase())}" type="button">${esc(g)} <span class="pill-count">${n}</span></button>`)
-  ].flat().join('');
-
-  /* ---------------- 信源健康度 ---------------- */
-
-  const liveSources = (cache.sources || []).filter((s) => s.ok !== null);
-  const okSources = liveSources.filter((s) => s.ok === true);
-  const sourceRows = (cache.sources || [])
-    .map((s) => {
-      const state = s.ok === true ? 'ok' : s.ok === null ? 'curated' : 'degraded';
-      const detail =
-        s.ok === true
-          ? `${s.items.length} 条 · ${s.ms ? s.ms + 'ms' : ''}`
-          : s.status === 'curated'
-            ? '无公开订阅接口'
-            : `${s.httpStatus ? 'HTTP ' + s.httpStatus : '连接失败'} · 沿用 ${s.items.length} 条旧快照`;
-      return (
-        `<div class="health-row" data-state="${state}">` +
-        `<span class="health-dot"></span>` +
-        `<span class="health-name">${esc(s.sourceName)}</span>` +
-        `<span class="health-detail">${esc(detail)}</span>` +
-        `</div>`
-      );
-    })
-    .join('');
-
-  const syncAge = cache.meta?.updatedAt
-    ? Math.max(0, Math.round((Date.now() - new Date(cache.meta.updatedAt).getTime()) / 3600000))
-    : null;
-  const degraded = (cache.sources || []).filter((s) => s.ok === false);
-
-  const timestamp = Date.now();
-  // 跑马灯内容重复 12 次（两份等长副本），CSS 位移 -50% 即无缝循环
-  const marqueeSpans = '<span>SONIC RADAR · 全球音乐雷达 · </span>'.repeat(12);
+export function renderShell({ cssHash = 'v4', jsHash = 'v4', meta = {} } = {}) {
+  const total = meta.totalEntries || 0;
+  const playable = meta.counts?.playable || 0;
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SONIC RADAR · 全球音乐挖掘雷达</title>
-<meta name="description" content="直连 Pitchfork、Bandcamp Daily、The Quietus、Stereogum、The Wire 与 The Needle Drop 的一手发行与乐评共识雷达。">
+<title>Sonic Radar — Music Archive &amp; Listening Room</title>
+<meta name="description" content="直连全球权威乐评、地下独立媒体、现场演出与华语独立源的日常挖歌档案，支持 30 秒真实试听、增量新上榜与本地待听箱。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SONIC RADAR · Global Music Radar">
-<meta property="og:description" content="摆脱算法规训，直连全球先锋实验、地下独立与权威乐评共识。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f8f8f8'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23100f0f' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23100f0f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=${timestamp}">
+<meta property="og:title" content="Sonic Radar — Music Archive &amp; Listening Room">
+<meta property="og:description" content="摆脱算法滞后，直连全球先锋与华语独立新声：真试听、增量感知、本地挖歌工作流。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%230057ff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%230057ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?h=${esc(cssHash)}">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-container">
-    <div class="brand-wrapper">
-      <div class="brand-logo-disc"></div>
-      <div>
-        <div class="brand-title">SONIC RADAR <span class="brand-tag" data-i18n="brand_tag">全球雷达</span></div>
-        <div class="brand-subtitle" data-i18n="brand_subtitle">全球先锋实验、地下独立与多平台共识雷达</div>
-      </div>
+<!-- 1. FREOCAST 式顶部常驻广播试听条 -->
+<div class="broadcast-bar" id="player-dock" data-state="idle" role="region" aria-label="试听广播条">
+  <button type="button" class="bc-status" id="bc-quick-play" title="一键开始连续试听 (Space)">
+    <span class="bc-dot" aria-hidden="true"></span>
+    <span id="bc-status-label">LISTENING ROOM</span>
+  </button>
+
+  <div class="bc-stream">
+    <div class="bc-controls">
+      <button type="button" class="bc-btn" id="dock-prev" title="上一首 (P)" aria-label="上一首">⏮</button>
+      <button type="button" class="bc-play-btn" id="dock-play" title="播放/暂停 (Space)" aria-label="播放/暂停">▶</button>
+      <button type="button" class="bc-btn" id="dock-next" title="下一首 (N)" aria-label="下一首">⏭</button>
     </div>
-    <div class="sources-ticker">
-      <span class="pulse-dot"></span>
-      <span id="live-indicator" data-i18n="live_feed" data-i18n-count="${freshEntries.length}">实时新声 ${freshEntries.length} 条 / 档案 ${entries.length} 条</span>
+
+    <div class="bc-now" id="bc-now">
+      <span class="bc-title" id="dock-title">点击任意唱片或按 Space 连续试听</span>
+      <span class="bc-sep" aria-hidden="true">—</span>
+      <span class="bc-sub" id="dock-sub">${playable} 首真实音源就绪</span>
     </div>
-    <div class="header-actions">
-      <button id="lang-toggle-btn" type="button" class="lang-toggle-btn" title="切换语言 / Switch Language">
-        <span class="lang-text zh">中文</span><span class="lang-divider">/</span><span class="lang-text en">EN</span>
-      </button>
-      <span class="sync-stamp" title="站点为静态快照，由 CI 每 12 小时重新抓取并发布；浏览器端无法直接跨域拉取订阅源">
-        <span data-i18n="sync_label">数据快照</span> ${esc(cache.meta?.updatedAt ? cache.meta.updatedAt.replace('T', ' ').slice(0, 16) : '—')}
-        ${syncAge !== null ? `<span class="muted">(${syncAge}h 前)</span>` : ''}
-      </span>
-      <a href="https://github.com/frkocnluo/music-tracker/actions" target="_blank" rel="noopener noreferrer" class="github-badge-link">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        CI 同步记录
-      </a>
+
+    <div class="bc-right">
+      <span class="bc-timer" id="dock-timer" hidden><span id="dock-cur">0:00</span> / <span id="dock-dur">0:30</span></span>
+      <button type="button" class="bc-link-btn" id="dock-save" hidden title="收藏到待听箱 (S)">收藏</button>
+      <button type="button" class="bc-link-btn" id="dock-listened" hidden title="标记已听 (X)">已听</button>
+      <div class="bc-links" id="dock-links"></div>
+    </div>
+
+    <div class="bc-scrubber" id="dock-progress-row" hidden>
+      <div class="bc-scrubber-fill" id="dock-scrubber-fill"></div>
+      <input type="range" id="dock-seek" class="bc-seek" min="0" max="100" value="0" step="0.25" aria-label="播放进度">
     </div>
   </div>
-</header>
 
-<main class="main-container">
+  <button type="button" class="bc-auto active" id="dock-autoplay" aria-pressed="true" title="30 秒试听结束后自动播下一首">连播 ON</button>
+</div>
 
-  ${degraded.length ? `<div class="degrade-banner" role="status">
-    <strong data-i18n="degrade_title">部分信源暂时不可用</strong>
-    <span>${degraded.map((s) => `${esc(s.sourceName)}（${esc(s.error || '抓取失败')}，展示 ${esc(s.lastOkAt || '历史')} 的快照）`).join('　')}</span>
-  </div>` : ''}
+<!-- 2. A Further Sea 式左右垂直档案边栏（桌面端框架感） -->
+<button type="button" class="edge-rail left" id="rail-top-btn" aria-label="回到顶部">
+  <span>SONIC RADAR · ARCHIVE 2026</span>
+</button>
 
-  <section class="page-intro">
-    <h1 class="page-title">sonic radar</h1>
-    <p class="page-tagline" data-i18n="page_tagline">先锋实验与乐评共识雷达</p>
-    <span class="page-meta">${entries.length} 条 · ${okSources.length} 信源</span>
-  </section>
+<button type="button" class="edge-rail right" id="drawer-toggle-btn" aria-expanded="false" aria-controls="index-drawer">
+  <span>SOURCES <em id="header-health-mini">—</em></span>
+</button>
 
-  <section class="control-panel">
-    <div class="filter-primary">
-      <button class="tab-btn active" data-category="all" type="button"><span data-i18n="tab_all">全部</span></button>
-      <button class="tab-btn" data-category="avant-garde" type="button"><span data-i18n="tab_avantgarde">先锋</span></button>
-      <button class="tab-btn" data-category="underground" type="button"><span data-i18n="tab_underground">地下</span></button>
-      <button class="tab-btn" data-category="critical" type="button"><span data-i18n="tab_critical">乐评</span></button>
-      <span class="filter-sep"></span>
-      <button class="status-pill-btn active" data-status="all" type="button"><span data-i18n="status_all">全部</span></button>
-      <button class="status-pill-btn" data-status="fresh" type="button"><span data-i18n="status_fresh">新声</span></button>
-      <button class="status-pill-btn" data-status="consensus" type="button"><span data-i18n="status_consensus">共识</span></button>
-      <button class="status-pill-btn" data-status="playable" type="button"><span data-i18n="status_playable">可听</span></button>
-      <button class="status-pill-btn" data-status="editorial" type="button"><span data-i18n="status_editorial">专栏</span></button>
+<!-- 3. 主画布 -->
+<div class="frame">
+  <!-- Space Between People 式双行极简顶栏 -->
+  <header class="site-head">
+    <div class="head-row primary">
+      <a href="#" class="brand" id="brand-reset">Sonic Radar</a>
+
+      <nav class="primary-nav" aria-label="主视图">
+        <button type="button" class="view-tab active" data-view="releases" aria-pressed="true">发行<sup id="count-releases">—</sup></button>
+        <button type="button" class="view-tab" data-view="live" aria-pressed="false">现场<sup id="count-live">—</sup></button>
+        <button type="button" class="view-tab" data-view="editorial" aria-pressed="false">专栏<sup id="count-editorial">—</sup></button>
+        <button type="button" class="view-tab" data-view="crate" aria-pressed="false">待听箱<sup id="count-crate">0</sup></button>
+      </nav>
+
+      <div class="head-tools">
+        <button type="button" class="delta-trigger" id="since-visit-btn" hidden>+<span id="since-visit-count">0</span> 新上榜</button>
+        <button type="button" class="tool-trigger" id="drawer-mobile-btn">信源</button>
+        <button type="button" class="tool-trigger" id="shortcuts-btn" aria-expanded="false" title="快捷键 (?)">?</button>
+      </div>
     </div>
 
-    <div class="filter-secondary">
-      <div class="genre-pills">${genrePills}</div>
-      <div class="search-box">
-        <input type="text" class="search-input" aria-label="search" placeholder="检索..." data-i18n-placeholder="search_placeholder">
-        <div class="search-box-meta">
-          <span id="result-count"></span>
-          <button type="button" id="clear-filters" class="clear-filters" data-i18n="clear_filters" hidden>清除</button>
+    <div class="head-row sub">
+      <div class="sub-left">
+        <div class="layout-switch" role="group" aria-label="视图模式">
+          <button type="button" class="mode-btn active" data-layout="grid" aria-pressed="true">画廊 Grid</button>
+          <button type="button" class="mode-btn" data-layout="list" aria-pressed="false">目录 List</button>
+        </div>
+
+        <span class="sub-divider" aria-hidden="true"></span>
+
+        <div class="quick-filters" role="group" aria-label="快捷筛选">
+          <button type="button" class="qf-btn active" data-status="all" aria-pressed="true">全部</button>
+          <button type="button" class="qf-btn" data-status="new" aria-pressed="false">48h 新声</button>
+          <button type="button" class="qf-btn" data-status="playable" aria-pressed="false">可直听</button>
+          <button type="button" class="qf-btn" data-status="consensus" aria-pressed="false">多源共识</button>
+          <button type="button" class="qf-btn" data-status="rated" aria-pressed="false">已评分</button>
+          <button type="button" class="qf-btn" data-region-quick="sinophone" aria-pressed="false">华语独立</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <div class="layout-columns">
-    <section class="release-grid" id="release-grid">
-${cardsHtml}
+      <div class="sub-right">
+        <span class="active-source-inline" id="active-source-chip" hidden>
+          <strong id="active-source-name"></strong>
+          <button type="button" id="clear-source-btn" aria-label="清除信源">×</button>
+        </span>
+
+        <div class="search-inline">
+          <input type="search" id="search-input" class="search-input" placeholder="检索…" aria-label="检索">
+          <span class="search-count" id="result-count">—</span>
+        </div>
+
+        <button type="button" class="filter-toggle" id="filter-drawer-toggle" aria-expanded="false" aria-controls="filter-panel">
+          筛选 <span class="filter-arrow">▾</span>
+        </button>
+
+        <button type="button" id="clear-filters" class="reset-trigger" hidden>重置</button>
+      </div>
+    </div>
+
+    <!-- FREOCAST 式折叠式流派/排序/区域面板（默认收起，保持首屏绝对干净） -->
+    <div class="filter-panel" id="filter-panel" hidden>
+      <div class="fp-row">
+        <span class="fp-label">区域</span>
+        <div class="fp-items" role="group" aria-label="区域筛选">
+          <button type="button" class="fp-chip active" data-region="all" aria-pressed="true">全部</button>
+          <button type="button" class="fp-chip" data-region="global" aria-pressed="false">全球</button>
+          <button type="button" class="fp-chip" data-region="sinophone" aria-pressed="false">华语独立</button>
+        </div>
+
+        <span class="fp-label">排序</span>
+        <select id="sort-select" class="fp-select" aria-label="排序方式">
+          <option value="new">新上榜优先</option>
+          <option value="date">发布日期</option>
+          <option value="playable">可直听优先</option>
+          <option value="score">评分从高到低</option>
+        </select>
+
+        <label class="fp-check">
+          <input type="checkbox" id="hide-listened-toggle">
+          <span>隐藏已听</span>
+        </label>
+      </div>
+
+      <div class="fp-row">
+        <span class="fp-label">流派</span>
+        <div class="fp-items" id="genre-pills" aria-label="流派筛选"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-canvas">
+    <div id="degrade-banner" class="degrade-strip" role="status" hidden></div>
+
+    <div class="crate-bar" id="crate-toolbar" hidden>
+      <div class="crate-bar-left">
+        <span class="crate-bar-title">Listening Crate</span>
+        <span class="crate-bar-meta" id="crate-summary">0 张唱片保存在本地浏览器</span>
+      </div>
+      <div class="crate-bar-actions">
+        <button type="button" class="rule-btn" id="crate-play-all">▶ 连续试听</button>
+        <button type="button" class="rule-btn" id="crate-copy-md">复制清单</button>
+        <button type="button" class="rule-btn" id="crate-export">导出 JSON</button>
+        <label class="rule-btn" for="crate-import-input">导入 JSON</label>
+        <input type="file" id="crate-import-input" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="release-grid" id="release-grid" data-layout="grid" aria-live="polite">
+      <div class="loading-state">Loading archive (${total} entries · ${playable} playable)…</div>
+    </div>
+
+    <div class="empty-state" id="empty-state" hidden></div>
+
+    <div class="load-more-wrap" id="load-more-wrap" hidden>
+      <button type="button" class="btn-load-more" id="load-more-btn">载入更多</button>
+    </div>
+
+    <footer class="archive-footer">
+      <span id="sync-stamp">快照加载中…</span>
+      <span class="spectrum-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+      <a href="https://github.com/frkocnluo/music-tracker/actions" target="_blank" rel="noopener noreferrer">GitHub Actions Sync ↗</a>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="empty-state">Sonic Radar 需要启用 JavaScript 以读取 data/radar.json。</div>
+  </noscript>
+</div>
+
+<!-- 悬浮封面预览（仅 List 目录模式悬停时呈现，苏黎世编目交互） -->
+<div class="list-hover-preview" id="list-hover-preview" aria-hidden="true" hidden>
+  <img id="list-hover-img" alt="">
+</div>
+
+<!-- YouTube 现场/MV 悬浮监视窗（仅播放视频音源时浮现于右下角） -->
+<div class="video-monitor" id="video-monitor" hidden>
+  <div class="vm-head">
+    <span id="vm-title">LIVE MONITOR</span>
+    <button type="button" id="dock-close" aria-label="关闭视频">×</button>
+  </div>
+  <div class="dock-stage" id="dock-stage"></div>
+</div>
+
+<!-- 滑出式信源档案与偏好抽屉 -->
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="index-drawer" id="index-drawer" aria-label="信源档案与偏好" hidden>
+  <div class="drawer-head">
+    <h2>Sources &amp; Preferences</h2>
+    <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="关闭">关闭 ×</button>
+  </div>
+
+  <div class="drawer-body">
+    <section class="drawer-section">
+      <div class="drawer-sec-head">
+        <h3>待听箱 Crate</h3>
+        <span class="mono-num" id="rail-crate-count">0</span>
+      </div>
+      <div class="rail-crate-list" id="rail-crate-list">
+        <p class="drawer-empty">点击「收藏」或按 S 键收入待听箱。</p>
+      </div>
+      <div class="drawer-inline-actions">
+        <button type="button" class="drawer-link" id="open-crate-view-btn">打开待听箱 →</button>
+        <button type="button" class="drawer-link" id="mark-all-read-btn">标记当前已阅</button>
+      </div>
     </section>
 
-    <aside class="live-stream-panel">
-      <div class="stream-header">
-        <div class="stream-title"><span data-i18n="stream_title">实时电波流</span></div>
-        <span class="stream-sub" data-i18n="stream_sub">近 45 天</span>
+    <section class="drawer-section">
+      <div class="drawer-sec-head">
+        <h3>实时信源（点击直筛）</h3>
+        <span class="mono-num" id="rail-health-summary">—</span>
       </div>
-      <div class="stream-list">
-${streamItemsHtml}
-      </div>
+      <div class="source-list" id="source-list"></div>
+    </section>
 
-      <div class="stream-header">
-        <div class="stream-title"><span data-i18n="health_title">信源健康度</span></div>
-        <span class="stream-sub">${okSources.length}/${liveSources.length} OK</span>
+    <section class="drawer-section">
+      <div class="drawer-sec-head">
+        <h3>首选听歌平台</h3>
       </div>
-      <div class="source-health">
-${sourceRows}
+      <div class="pref-platforms" id="pref-platforms" role="group" aria-label="首选听歌平台"></div>
+    </section>
+
+    <section class="drawer-section">
+      <div class="drawer-sec-head">
+        <h3>独立唱片店书签</h3>
       </div>
-    </aside>
+      <div class="bookmark-list" id="bookmark-list"></div>
+    </section>
   </div>
+</aside>
 
-</main>
-
-<footer class="player-dock" id="player-dock" hidden>
-  <div class="player-now-playing">
-    <div class="player-vinyl-thumb" id="player-thumb"><div class="player-vinyl-center"></div></div>
-    <div class="player-text">
-      <div class="player-title" id="player-title" data-i18n="now_playing_none">未选择曲目</div>
-      <div class="player-artist" id="player-artist" data-i18n="now_playing_hint">点击任意卡片试听</div>
-    </div>
+<div class="shortcuts-popover" id="shortcuts-popover" role="dialog" aria-label="键盘快捷键" hidden>
+  <div class="shortcuts-head">
+    <strong>Keyboard Digging</strong>
+    <button type="button" id="shortcuts-close" aria-label="关闭">×</button>
   </div>
-  <div class="player-controls">
-    <button class="dock-btn" id="play-toggle-btn" type="button" title="播放/暂停">▶</button>
-    <div class="waveform-bars" id="waveform">
-      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-    </div>
-  </div>
-  <div class="player-stage" id="player-stage"></div>
-  <div class="player-outbound" id="player-links"></div>
-</footer>
+  <dl class="shortcuts-list">
+    <div><dt>J / K</dt><dd>下一张 / 上一张</dd></div>
+    <div><dt>Space</dt><dd>试听 / 暂停</dd></div>
+    <div><dt>N / P</dt><dd>下一首 / 上一首</dd></div>
+    <div><dt>S</dt><dd>收藏进待听箱</dd></div>
+    <div><dt>X</dt><dd>标记已听</dd></div>
+    <div><dt>V</dt><dd>切换画廊 / 蓝线目录</dd></div>
+    <div><dt>F</dt><dd>展开 / 收起筛选</dd></div>
+    <div><dt>/</dt><dd>聚焦检索</dd></div>
+    <div><dt>Esc</dt><dd>关闭抽屉或弹窗</dd></div>
+  </dl>
+</div>
 
-<script src="assets/js/app.js?v=${timestamp}"></script>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/app.js?h=${esc(jsHash)}"></script>
 </body>
 </html>
 `;

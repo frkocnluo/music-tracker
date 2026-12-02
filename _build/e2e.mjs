@@ -1,14 +1,13 @@
 /**
- * 浏览器交互回归（零依赖，走 CDP）
+ * SONIC RADAR v2 · 浏览器交互回归（零依赖，CDP 驱动真实 Chrome/Edge）
  *
- * 为什么需要它：
- *   本次 debug 中，构建与静态检查全绿，但页面交互其实完全失效
- *   （filterCards 抛 ReferenceError 导致 DOMContentLoaded 中断，所有筛选/播放器事件都没绑上）。
- *   只有真实浏览器跑一遍才能发现这类问题，所以把它固化成回归测试。
- *
- * 用法：
- *   node _build/e2e.mjs
- *   需要本机存在 Chrome 或 Edge（自动探测），会自行拉起本地预览服务与无头浏览器。
+ * 覆盖：
+ *  1. data/radar.json 异步加载与主视图渲染（发行 / 现场与电台 / 专栏 / 待听箱）
+ *  2. 区域（华语独立）、状态（可直听/已评分/新上榜）、单源直筛、流派、排序、搜索（大小写不敏感）
+ *  3. 真实播放器 dock（30s <audio> 进度条 + YouTube 现场内嵌）
+ *  4. 本地挖歌工作流（收藏进待听箱 + 笔记持久化 + 标已听 + 隐藏已听 + 刷新不丢）
+ *  5. 键盘快捷键（J / S / X / ? / Esc）与首选听歌平台切换
+ *  6. 零未捕获异常 / 零 console error / 零本站资源失败 / 430px 窄屏零横向溢出
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,9 +16,8 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
 const PORT = process.env.E2E_PORT || 4175;
-const CDP = 9333;
+const CDP = 9334;
 
 const BROWSERS = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -37,7 +35,7 @@ const check = (name, actual, expected) => {
   const pass = typeof expected === 'function' ? expected(actual) : actual === expected;
   if (!pass) failures++;
   results.push({ name, actual, pass });
-  console.log(`  ${pass ? '✅' : '❌'} ${name.padEnd(46)} ${actual}`);
+  console.log(`  ${pass ? '✅' : '❌'} ${name.padEnd(44)} ${actual}`);
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -52,10 +50,10 @@ async function main() {
     stdio: 'ignore'
   });
 
-  const profile = path.join(os.tmpdir(), 'sonic-radar-e2e-profile');
+  const profile = path.join(os.tmpdir(), `sonic-radar-v2-e2e-${Date.now()}`);
   const browser = spawn(bin, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-    '--hide-scrollbars', '--window-size=1600,1100',
+    '--hide-scrollbars', '--window-size=1480,1000',
     `--remote-debugging-port=${CDP}`, `--user-data-dir=${profile}`, 'about:blank'
   ], { stdio: 'ignore' });
 
@@ -68,145 +66,185 @@ async function main() {
     await send('Page.enable');
     await send('Runtime.enable');
     await send('Log.enable');
+
     const loaded = waitForLoad(ws.ws);
     await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
     await loaded;
-    await sleep(2000);
+    // 等待 data/radar.json 拉取并完成首次渲染
+    for (let i = 0; i < 30; i++) {
+      const n = await evaluate("document.querySelectorAll('.release-card').length");
+      if (n > 0) break;
+      await sleep(150);
+    }
 
-    const vis = () => evaluate("document.querySelectorAll('.release-card:not([hidden])').length");
-    const total = await evaluate("document.querySelectorAll('.release-card').length");
+    const cardCount = () => evaluate("document.querySelectorAll('.release-card').length");
 
-    console.log('\n▸ 渲染');
-    check('卡片总数', total, (v) => v > 0);
-    check('初始全部可见', await vis(), total);
-    check('横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
-    check('信源健康度行数', await evaluate("document.querySelectorAll('.health-row').length"), (v) => v > 0);
+    console.log('\n▸ 首屏数据加载、画廊/目录双视图与分页渲染');
+    const initCards = await cardCount();
+    check('默认发行视图分页渲染 (<=36)', initCards, (v) => v > 0 && v <= 36);
+    check('横向无溢出 (桌面)', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+    check('抽屉信源列表已渲染 (>=10)', await evaluate("document.querySelectorAll('.source-row').length"), (v) => v >= 10);
+    check('无废弃黑胶 DOM', await evaluate("document.querySelectorAll('.vinyl-disc').length"), 0);
+    check('加载更多按钮可见', await evaluate("!document.getElementById('load-more-wrap').hidden"), true);
 
-    console.log('\n▸ [hidden] 过滤链路未被 CSS 覆盖');
-    check('hidden 后 display', await evaluate(`
-      (() => { const c = document.querySelector('.release-card'); c.hidden = true;
-        const d = getComputedStyle(c).display; c.hidden = false; return d; })()`), 'none');
+    await evaluate("document.querySelector('.mode-btn[data-layout=\"list\"]').click()");
+    await sleep(120);
+    check('切换纯蓝目录视图 (List) 生效', await evaluate("document.getElementById('release-grid').dataset.layout"), 'list');
+    await evaluate("document.querySelector('.mode-btn[data-layout=\"grid\"]').click()");
+    await sleep(120);
 
-    console.log('\n▸ 筛选');
-    const clickVis = async (sel) => {
-      await evaluate(`document.querySelector(${JSON.stringify(sel)}).click()`);
-      await sleep(120);
-      return vis();
-    };
-    const genre = await evaluate("document.querySelector('.pill-btn:not([data-genre=\"all\"])').dataset.genre");
-    check(`流派筛选 "${genre}"`, await clickVis(`.pill-btn[data-genre="${genre}"]`), (v) => v > 0 && v < total);
-    check('流派重置', await clickVis('.pill-btn[data-genre="all"]'), total);
-    check('状态=多源共识', await clickVis('.status-pill-btn[data-status="consensus"]'), (v) => v > 0 && v < total);
-    check('状态=实时新声', await clickVis('.status-pill-btn[data-status="fresh"]'), (v) => v > 0);
-    check('状态=专栏', await clickVis('.status-pill-btn[data-status="editorial"]'), (v) => v > 0);
-    check('状态重置', await clickVis('.status-pill-btn[data-status="all"]'), total);
-    check('Tab=权威乐评', await clickVis('.tab-btn[data-category="critical"]'), (v) => v > 0 && v < total);
-    check('Tab 重置', await clickVis('.tab-btn[data-category="all"]'), total);
+    await evaluate("document.getElementById('load-more-btn').click()");
+    await sleep(150);
+    check('点击加载更多后卡片增加', await cardCount(), (v) => v > initCards);
 
-    console.log('\n▸ 检索（必须大小写不敏感，且覆盖摘要正文）');
+    console.log('\n▸ 视图切换与多维筛选');
+    await evaluate("document.querySelector('.view-tab[data-view=\"live\"]').click()");
+    await sleep(120);
+    check('切「现场与电台」有内容', await cardCount(), (v) => v > 10);
+
+    await evaluate("document.querySelector('.view-tab[data-view=\"editorial\"]').click()");
+    await sleep(120);
+    check('切「专栏资讯」有内容', await cardCount(), (v) => v > 10);
+
+    await evaluate("document.querySelector('.view-tab[data-view=\"releases\"]').click()");
+    await sleep(120);
+
+    await evaluate("document.querySelector('[data-status=\"playable\"]').click()");
+    await sleep(120);
+    const playableCount = await cardCount();
+    check('发行·可直听筛选命中 (>20)', playableCount, (v) => v > 20);
+    check('URL hash 同步 status=playable', await evaluate('location.hash'), (v) => v.includes('status=playable'));
+
+    await evaluate("document.querySelector('[data-status=\"rated\"]').click()");
+    await sleep(120);
+    check('发行·已评分筛选命中 (>10)', await cardCount(), (v) => v > 10);
+    check('评分徽章含真实数字（无假占位）', await evaluate(`
+      [...document.querySelectorAll('.badge-score')].some(b => /P4K\\s+\\d\\.\\d/.test(b.textContent))`), true);
+
+    await evaluate("document.querySelector('[data-status=\"all\"]').click()");
+    await evaluate("document.querySelector('[data-region-quick=\"sinophone\"]').click()");
+    await sleep(120);
+    await evaluate("document.querySelector('.view-tab[data-view=\"editorial\"]').click()");
+    await sleep(120);
+    check('华语独立内容可筛选命中', await cardCount(), (v) => v > 0);
+    await evaluate("document.getElementById('clear-filters').click()");
+    await evaluate("document.querySelector('.view-tab[data-view=\"releases\"]').click()");
+    await sleep(120);
+
+    console.log('\n▸ 滑出抽屉单源直筛与搜索');
+    await evaluate("document.getElementById('drawer-toggle-btn').click()");
+    await sleep(100);
+    check('信源档案抽屉展开', await evaluate("!document.getElementById('index-drawer').hidden"), true);
+    await evaluate("document.querySelector('[data-pick-source=\"pitchfork_bnm\"]').click()");
+    await sleep(120);
+    check('选源后抽屉自动收起', await evaluate("document.getElementById('index-drawer').hidden"), true);
+    check('单源直筛 Pitchfork 生效', await evaluate("!document.getElementById('active-source-chip').hidden"), true);
+    check('Pitchfork 卡片数 > 10', await cardCount(), (v) => v > 10);
+    await evaluate("document.getElementById('clear-source-btn').click()");
+    await sleep(120);
+
     const search = async (q) => {
-      await evaluate(`(()=>{const i=document.querySelector('.search-input');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
-      await sleep(350);
-      return vis();
+      await evaluate(`(()=>{const i=document.getElementById('search-input');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+      await sleep(240);
+      return cardCount();
     };
-    check('"pitchfork" 命中', await search('pitchfork'), (v) => v > 0);
-    check('"PITCHFORK" 大写同结果', await search('PITCHFORK'), (v) => v > 0);
-    check('乱码词 0 命中 + 空状态提示', await (async () => {
-      const n = await search('zzz-no-such-thing');
-      const shown = await evaluate("(()=>{const e=document.querySelector('.no-result');return !!(e&&!e.hidden)})()");
+    check('检索 "pitchfork" (小写)', await search('pitchfork'), (v) => v > 0);
+    check('检索 "PITCHFORK" (大写)', await search('PITCHFORK'), (v) => v > 0);
+    check('无命中展示空状态', await (async () => {
+      const n = await search('zzz-nonexistent-999');
+      const shown = await evaluate("!document.getElementById('empty-state').hidden");
       return n === 0 && shown;
     })(), true);
-    check('清空恢复', await search(''), total);
+    await search('');
 
-    console.log('\n▸ 播放器');
-    const hasPlayable = await evaluate('!!document.querySelector(\'[data-embed]:not([data-embed=""])\')');
-    if (hasPlayable) {
-      await evaluate(`document.querySelector('[data-embed]:not([data-embed=""]) .play-preview-btn').click()`);
-      await sleep(900);
-      check('可试听卡 → dock 展开', await evaluate("!document.getElementById('player-dock').hidden"), true);
-      check('可试听卡 → 真实内嵌挂载', await evaluate("!!document.querySelector('#player-stage iframe')"), true);
-      check('可试听卡 → 波形跳动', await evaluate("document.getElementById('waveform').classList.contains('playing')"), true);
-      check('外链齐全且带 noopener', await evaluate(`
-        (()=>{const a=[...document.querySelectorAll('#player-links a')];
-        return a.length>=4 && a.every(x=>x.rel.includes('noopener'))})()`), true);
-    } else {
-      check('可试听卡', 'none in dataset', () => true);
-    }
-    console.log('\n▸ 诚实的试听入口（无音源的卡片不放试听键）');
-    check('试听键数 == 有音源卡数', await evaluate(`
-      document.querySelectorAll('.play-preview-btn').length ===
-      document.querySelectorAll('.release-card:not([data-embed=""]), .release-card:not([data-audio=""])').length`), true);
-    check('无音源卡 → 无试听键且封面不可聚焦', await evaluate(`
-      [...document.querySelectorAll('.release-card[data-embed=""][data-audio=""]')]
-        .every(c => !c.querySelector('.play-preview-btn') && !c.querySelector('.cover-sleeve[tabindex]'))`), true);
-    check('可试听封面可键盘聚焦', await evaluate(`
-      [...document.querySelectorAll('.release-card:not([data-embed=""])')]
-        .every(c => c.querySelector('.cover-sleeve').getAttribute('tabindex') === '0')`), true);
-    check('不再渲染全空评分行', await evaluate(`
-      [...document.querySelectorAll('.scores-bar')].every(b => b.querySelector('.score-pill'))`), true);
-    check('不再渲染「未评」评分位', await evaluate("document.querySelectorAll('.score-pill.unrated').length"), 0);
+    console.log('\n▸ 顶部广播条（30s <audio> + 现场视频监视窗）');
+    await evaluate("document.querySelector('[data-status=\"playable\"]').click()");
+    await sleep(120);
+    await evaluate("document.querySelector('.release-card .cover-play-btn').click()");
+    await sleep(300);
+    check('30s 音频卡 → 进度条可见', await evaluate("!document.getElementById('dock-progress-row').hidden"), true);
+    check('广播条外链均带 noopener', await evaluate(`
+      [...document.querySelectorAll('#dock-links a')].every(a => a.rel.includes('noopener'))`), true);
 
-    console.log('\n▸ 噪音清理与「可试听」筛选');
-    check('无「Genre N/A」标签或 chip', await evaluate("document.body.innerText.includes('Genre N/A')"), false);
-    check('无摘要占位行', await evaluate("document.querySelectorAll('.card-summary.empty').length"), 0);
-    check('筛选=可试听 → 数量等于试听键数', await (async () => {
-      const n = await clickVis('.status-pill-btn[data-status="playable"]');
-      const btns = await evaluate("document.querySelectorAll('.play-preview-btn').length");
-      await clickVis('.status-pill-btn[data-status="all"]');
-      return n > 0 && n === btns;
-    })(), true);
-
-    console.log('\n▸ 筛选状态 / 结果数 / 清除');
-    await evaluate("document.querySelector('.status-pill-btn[data-status=\"fresh\"]').click()");
+    await evaluate("document.querySelector('.view-tab[data-view=\"live\"]').click()");
     await sleep(150);
-    check('筛选写入 URL hash', await evaluate('location.hash'), (v) => v.includes('status=fresh'));
-    check('aria-pressed 同步', await evaluate("document.querySelector('.status-pill-btn[data-status=\"fresh\"]').getAttribute('aria-pressed')"), 'true');
-    check('结果数文案', await evaluate("document.getElementById('result-count').textContent"), (v) => /\d+\s*\/\s*\d+/.test(v));
-    check('清除按钮出现', await evaluate("!document.getElementById('clear-filters').hidden"), true);
+    await evaluate("document.querySelector('.release-card .cover-play-btn').click()");
+    await sleep(300);
+    check('现场卡 → 视频监视窗或音频已挂载', await evaluate(`
+      !document.getElementById('video-monitor').hidden || !document.getElementById('dock-progress-row').hidden`), true);
+    await evaluate("document.getElementById('dock-close').click()");
+
+    console.log('\n▸ 挖歌工作流（待听箱 / 已听 / 折叠筛选隐藏已听 / 刷新持久化）');
     await evaluate("document.getElementById('clear-filters').click()");
+    await evaluate("document.querySelector('.view-tab[data-view=\"releases\"]').click()");
     await sleep(150);
-    check('清除后全部可见', await vis(), total);
-    check('清除后 hash 为空', await evaluate('location.hash'), '');
-    check('清除按钮隐藏', await evaluate("document.getElementById('clear-filters').hidden"), true);
+    await evaluate("document.querySelector('.release-card [data-action=\"toggle-save\"]').click()");
+    await sleep(120);
+    check('收藏后待听箱计数 = 1', await evaluate("document.getElementById('count-crate').textContent"), '1');
 
-    console.log('\n▸ 外链展开与多语言');
-    check('豆瓣链接已填充检索词', await evaluate("(document.querySelector('.douban-link')?.href||'').includes('search_text=')"), true);
-    await evaluate("document.getElementById('lang-toggle-btn').click()");
-    await sleep(200);
-    check('切英文生效', await evaluate('document.documentElement.lang'), 'en');
-    await evaluate("document.getElementById('lang-toggle-btn').click()");
+    const beforeHide = await evaluate("document.getElementById('result-count').textContent");
+    await evaluate("document.querySelector('.release-card [data-action=\"toggle-listened\"]').click()");
+    await evaluate("document.getElementById('filter-drawer-toggle').click()");
+    await sleep(80);
+    check('折叠筛选面板展开', await evaluate("!document.getElementById('filter-panel').hidden"), true);
+    await evaluate("document.getElementById('hide-listened-toggle').click()");
+    await sleep(120);
+    const afterHide = await evaluate("document.getElementById('result-count').textContent");
+    check('标已听 + 隐藏已听后总数减 1', parseInt(afterHide, 10), parseInt(beforeHide, 10) - 1);
+    await evaluate("document.getElementById('filter-drawer-toggle').click()");
+
+    await evaluate("document.querySelector('.view-tab[data-view=\"crate\"]').click()");
+    await sleep(120);
+    check('切待听箱视图显示 1 张收藏卡', await cardCount(), 1);
+    check('待听箱包含个人笔记输入框', await evaluate("!!document.querySelector('.card-note-input')"), true);
+
+    // 切换首选平台（在抽屉内）
+    await evaluate("document.getElementById('drawer-toggle-btn').click()");
+    await sleep(80);
+    await evaluate("document.querySelector('[data-pref-platform=\"apple\"]').click()");
+    await evaluate("document.getElementById('drawer-close-btn').click()");
+    await sleep(100);
+    check('首选平台切换为 Apple Music', await evaluate("document.querySelector('.card-links').textContent.includes('Apple Music')"), true);
+
+    // 刷新页面验证 localStorage 持久化
+    const reloaded = waitForLoad(ws.ws);
+    await send('Page.reload');
+    await reloaded;
+    for (let i = 0; i < 30; i++) {
+      if ((await cardCount()) > 0) break;
+      await sleep(150);
+    }
+    check('刷新后待听箱仍保留 1 张', await evaluate("document.getElementById('count-crate').textContent"), '1');
+
+    console.log('\n▸ 键盘快捷键');
+    await evaluate("document.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))");
+    await sleep(100);
+    check('按 ? 展开快捷键面板', await evaluate("!document.getElementById('shortcuts-popover').hidden"), true);
+    await evaluate("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))");
+    await sleep(100);
+    check('按 Esc 关闭快捷键面板', await evaluate("document.getElementById('shortcuts-popover').hidden"), true);
+
+    console.log('\n▸ 窄屏 430px 响应式');
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 430, height: 900, deviceScaleFactor: 1, mobile: false
+    });
+    await sleep(300);
+    check('窄屏横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+    await send('Emulation.clearDeviceMetricsOverride');
 
     console.log('\n▸ 运行时健康');
     check('未捕获异常', exceptions.length, 0);
     check('console error/warning', consoleErrors.length, 0);
     if (pageErrors.length) console.log('     ' + pageErrors.join('\n     '));
-    check('资源加载失败', pageErrors.length, 0);
+    check('本站资源加载失败', pageErrors.length, 0);
     if (externalErrors.length) {
-      console.log(`     （第三方封面加载失败 ${externalErrors.length} 次，属网络环境，不计入站点回归）`);
+      console.log(`     （第三方封面/媒体加载失败 ${externalErrors.length} 次，属外网环境，不计入本站回归）`);
     }
-
-    // --window-size 会被 Chrome 的最小窗口宽度钳制，窄屏只能用设备度量仿真。
-    // 断点与跑马灯都是本次新增样式，横向溢出必须在这里挡住。
-    // 改尺寸会让更多懒加载封面进入视口，第三方图片取不到属预期，故这里只看脚本错误。
-    console.log('\n▸ 窄屏 430px');
-    const exBefore = exceptions.length;
-    const ceBefore = consoleErrors.length;
-    await send('Emulation.setDeviceMetricsOverride', {
-      width: 430, height: 900, deviceScaleFactor: 1, mobile: false
-    });
-    await sleep(500);
-    check('窄屏横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
-    check('窄屏单栏布局', await evaluate("getComputedStyle(document.querySelector('.layout-columns')).gridTemplateColumns.split(' ').length"), 1);
-    check('窄屏控制栏无横向撑出', await evaluate("document.querySelector('.control-panel').clientWidth <= document.documentElement.clientWidth"), true);
-    await send('Emulation.clearDeviceMetricsOverride');
-    await sleep(300);
-    check('恢复桌面宽度', await evaluate('document.documentElement.clientWidth'), (v) => v > 1200);
-    check('窄屏无新增脚本异常', exceptions.length, exBefore);
-    check('窄屏无新增 console 错误', consoleErrors.length, ceBefore);
   } finally {
     try { ws?.close?.(); } catch { /* ignore */ }
     browser.kill();
     server.kill();
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* ignore */ }
   }
 
   console.log(`\n${failures === 0 ? '✅ 全部通过' : '❌ 失败 ' + failures + ' 项'}（共 ${results.length} 项）`);
@@ -220,7 +258,7 @@ async function waitForTarget() {
       const p = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
       if (p) return p;
     } catch { /* retry */ }
-    await sleep(500);
+    await sleep(300);
   }
   throw new Error('无法连接到无头浏览器（CDP 未就绪）');
 }
@@ -249,14 +287,9 @@ async function connect(url) {
       consoleErrors.push(m.params.args.map((a) => a.value ?? a.description ?? a.type).join(' '));
     }
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') {
-      // 封面是第三方直链，挂着代理抓取时偶发 reset / timeout。
-      // 那属于网络环境，不是站点故障 —— 只有本站资源的加载失败才算回归。
-      const url = m.params.entry.url || '';
-      if (url.startsWith('http') && !url.startsWith(`http://127.0.0.1:${PORT}`)) {
-        externalErrors.push(url);
-      } else {
-        pageErrors.push(m.params.entry.text || url);
-      }
+      const u = m.params.entry.url || '';
+      if (u.startsWith('http') && !u.startsWith(`http://127.0.0.1:${PORT}`)) externalErrors.push(u);
+      else pageErrors.push(m.params.entry.text || u);
     }
   };
   const send = (method, params = {}) => new Promise((resolve, reject) => {

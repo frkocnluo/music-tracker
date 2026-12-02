@@ -1,120 +1,232 @@
 /**
- * 全球音乐挖掘信源配置 (Global Music Digging Topology)
- * 100% 聚焦全球先锋实验、去中心化地下独立与权威乐评共识
+ * SONIC RADAR v2 · 信源拓扑配置
  *
- * 字段说明
- *  - feedUrl   : 可被 Node 原生 fetch 拉取的 RSS/Atom 地址；为空表示该源无公开订阅接口
- *  - feedType  : rss | youtube_rss | none
- *  - category  : avant-garde | underground | critical  (决定前端 Tab 归属)
- *  - waf       : 已知的源站防护（仅用于提示与降级说明，不参与逻辑判断）
+ * 分类维度
+ *  - region    : 'global' | 'sinophone'
+ *  - category  : 'critical' | 'underground' | 'live' | 'sinophone'
+ *  - feedType  : 'rss' | 'youtube_rss' | 'podcast_rss'
+ *  - defaultType: 'release' | 'live' | 'editorial'（帮助分类器区分发行、现场与专栏）
+ *
+ * 说明
+ *  - 已移除停更超过 3 年的僵尸源（The Wire /news/rss 最新停留在 2023-11）与恒为 0 条的 Boomkat 占位槽；
+ *    唱片店入口改由前端侧栏静态书签提供，不再伪装成实时源。
+ *  - Bandcamp Daily 目前返回 200 HTML 反爬页；保留为受限监控源（不伪造数据，解除后自动恢复）。
  */
 
 export const SOURCES = [
-  // ================= 全球先锋地下 (Global Avant-Garde & Underground) =================
-  {
-    id: 'thewire',
-    name: 'The Wire',
-    tier: '1手源 · 先锋声音艺术',
-    category: 'avant-garde',
-    url: 'https://www.thewire.co.uk',
-    feedType: 'rss',
-    // 修复：The Wire 主站无 /rss，但 news 频道提供合法 RSS（已实测 200 / 10 items）
-    feedUrl: 'https://www.thewire.co.uk/news/rss',
-    badge: 'THE WIRE',
-    description: 'Adventures in Modern Music，全球先锋实验与声音艺术最高殿堂'
-  },
-  {
-    id: 'boomkat',
-    name: 'Boomkat',
-    tier: '0手源 · 先锋唱片店',
-    category: 'avant-garde',
-    url: 'https://boomkat.com',
-    feedType: 'none',
-    // 实测：boomkat.com/products.atom 返回 403，站点无公开订阅接口
-    // 保留为「编辑策展位」而非伪装成实时信源
-    feedUrl: null,
-    curatedOnly: true,
-    note: 'Boomkat 无公开 RSS/Atom（products.atom 返回 403），仅作为人工策展位保留。',
-    badge: 'BOOMKAT PICK',
-    description: '英国曼彻斯特先锋唱片店，Staff Picks 往往比传统乐评早数周'
-  },
-  {
-    id: 'thequietus',
-    name: 'The Quietus',
-    tier: '1手源 · 激进独立媒体',
-    category: 'avant-garde',
-    url: 'https://thequietus.com',
-    feedType: 'rss',
-    feedUrl: 'https://thequietus.com/feed/',
-    // 实测：整个域名（含 /feed/、/wp-json/、/sitemap.xml、首页）均返回 403
-    // 响应体为 Cloudflare "Just a moment..." JS 挑战页，换 Googlebot/Feedfetcher/curl UA 亦为 403。
-    // 保留 feedUrl 以便 WAF 解除后自动恢复；抓取失败时保留上次成功快照并标记为 stale。
-    waf: 'cloudflare-js-challenge',
-    badge: 'THE QUIETUS',
-    description: '专注于激进前卫摇滚、怪异实验电子与非主流乐潮'
-  },
-  {
-    id: 'bandcamp_daily',
-    name: 'Bandcamp Daily',
-    tier: '1手源 · 去中心化策展',
-    category: 'underground',
-    url: 'https://daily.bandcamp.com',
-    feedType: 'rss',
-    feedUrl: 'https://daily.bandcamp.com/feed',
-    // 实测：daily.bandcamp.com 存在间歇性 TLS 重置 (ECONNRESET)，必须重试
-    unstable: true,
-    badge: 'BANDCAMP DAILY',
-    description: '独立音乐最高频次深度挖掘专栏（Album of the Day / Essential Releases）'
-  },
-
-  // ================= 权威乐评与共识雷达 (Critical Consensus) =================
+  // ================= 全球 · 权威乐评 (Global Critical) =================
   {
     id: 'pitchfork_bnm',
     name: 'Pitchfork Reviews',
-    tier: '2手源 · 权威乐评',
+    tier: '权威乐评 · 含真实评分/BNM',
+    region: 'global',
     category: 'critical',
     url: 'https://pitchfork.com/reviews/albums/',
     feedType: 'rss',
     feedUrl: 'https://pitchfork.com/feed/feed-album-reviews/rss',
     badge: 'PITCHFORK',
-    description: '权威独立音乐评测与 Best New Music 认证',
-    // 实测：feed-best-new-music/rss 与 feed-reviews/rss 均 404；
-    // 唯一可用订阅源不含 Best New Music 标记，故前端不再伪造 BNM 高亮。
-    noBnmFlag: true
+    description: '权威独立音乐专辑评测，增量抓取评论页真实分数、BNM 与厂牌标签'
   },
   {
     id: 'stereogum',
-    name: 'Stereogum (Album of the Week)',
-    tier: '2手源 · 核心乐评',
+    name: 'Stereogum AOTW',
+    tier: '核心乐评 · 每周专辑',
+    region: 'global',
     category: 'critical',
     url: 'https://www.stereogum.com/category/reviews/album-of-the-week/',
     feedType: 'rss',
     feedUrl: 'https://www.stereogum.com/category/reviews/album-of-the-week/feed/',
-    // 实测响应 5.3s，原 8s 超时在高延迟链路下会误杀该源
     slow: true,
-    badge: 'STEREOGUM AOTW',
-    description: '每周深度长篇乐评与年度重点唱片锁定'
+    timeoutMs: 30000,
+    itemLimit: 24,
+    badge: 'STEREOGUM',
+    description: '每周重点唱片长评（Album of the Week）'
   },
   {
     id: 'fantano',
-    name: 'The Needle Drop (Fantano)',
-    tier: '2手源 · 视频乐评',
+    name: 'The Needle Drop',
+    tier: '视频乐评 · 含评分解析',
+    region: 'global',
     category: 'critical',
     url: 'https://www.youtube.com/c/theneedledrop',
     feedType: 'youtube_rss',
     feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw',
-    badge: 'FANTANO REVIEW',
-    description: '全球最具影响力个人乐评人，Weekly Track Roundup 与 Loved 评级'
+    badge: 'TND / FANTANO',
+    description: 'Anthony Fantano 专辑评测与 Weekly Track Roundup'
+  },
+
+  // ================= 全球 · 先锋与地下挖掘 (Global Underground) =================
+  {
+    id: 'thequietus',
+    name: 'The Quietus',
+    tier: '先锋独立 · 英国老牌媒体',
+    region: 'global',
+    category: 'underground',
+    url: 'https://thequietus.com',
+    feedType: 'rss',
+    feedUrl: 'https://thequietus.com/feed/',
+    waf: 'intermittent-cloudflare',
+    badge: 'THE QUIETUS',
+    description: '激进前卫摇滚、实验电子、后朋与非主流乐潮'
+  },
+  {
+    id: 'gorillavsbear',
+    name: 'Gorilla vs. Bear',
+    tier: '地下雷达 · 独立/梦泡/电子',
+    region: 'global',
+    category: 'underground',
+    url: 'https://www.gorillavsbear.net',
+    feedType: 'rss',
+    feedUrl: 'https://www.gorillavsbear.net/feed/',
+    itemLimit: 25,
+    badge: 'GORILLA VS BEAR',
+    description: '老牌独立挖掘博客，聚焦 Dream Pop、Indie、地下电子与首播单曲'
+  },
+  {
+    id: 'aquariumdrunkard',
+    name: 'Aquarium Drunkard',
+    tier: '先锋挖掘 · 迷幻/爵士/实验',
+    region: 'global',
+    category: 'underground',
+    url: 'https://aquariumdrunkard.com',
+    feedType: 'rss',
+    feedUrl: 'https://aquariumdrunkard.com/feed/',
+    itemLimit: 18,
+    badge: 'AQUARIUM DRUNKARD',
+    description: '聚焦迷幻摇滚、灵性爵士、实验民谣与冷门重发挖掘'
+  },
+  {
+    id: 'bandcamp_daily',
+    name: 'Bandcamp Daily',
+    tier: '去中心化策展（反爬受限中）',
+    region: 'global',
+    category: 'underground',
+    url: 'https://daily.bandcamp.com',
+    feedType: 'rss',
+    feedUrl: 'https://daily.bandcamp.com/feed',
+    waf: 'bot-challenge',
+    unstable: true,
+    badge: 'BANDCAMP DAILY',
+    description: '独立厂牌与专辑深度挖掘（当前源站返回反爬挑战页，解除后自动恢复）'
+  },
+
+  // ================= 全球 · 现场直听与播客 (Live & Direct Audio) =================
+  {
+    id: 'kexp',
+    name: 'Live on KEXP',
+    tier: '现场直听 · 西雅图独立电台',
+    region: 'global',
+    category: 'live',
+    url: 'https://www.youtube.com/@kexp',
+    feedType: 'youtube_rss',
+    feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC3I2GFN_F8WudD_2jUZbojA',
+    itemLimit: 15,
+    badge: 'KEXP LIVE',
+    description: '全球独立/后朋/实验乐队录音室全编制现场直听'
+  },
+  {
+    id: 'tinydesk',
+    name: 'NPR Tiny Desk',
+    tier: '现场直听 · 办公桌音乐会',
+    region: 'global',
+    category: 'live',
+    url: 'https://www.youtube.com/@nprmusic',
+    feedType: 'youtube_rss',
+    feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC4eYXhJI4-7wSWc8UNRwD4A',
+    itemLimit: 15,
+    badge: 'TINY DESK',
+    description: 'NPR Music 招牌不插电现场与新声首演'
+  },
+  {
+    id: 'colors',
+    name: 'COLORS',
+    tier: '现场直听 · 柏林单色棚',
+    region: 'global',
+    category: 'live',
+    url: 'https://www.youtube.com/@COLORSxSTUDIOS',
+    feedType: 'youtube_rss',
+    feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC2Qw1dzXDBAZPwS7zm37g8g',
+    itemLimit: 15,
+    badge: 'COLORS SHOW',
+    description: '极简单色视觉棚，聚焦另类 R&B、Neo-Soul、地下说唱与先锋流行'
+  },
+  {
+    id: 'npr_allsongs',
+    name: 'All Songs Considered',
+    tier: '音频直听 · 新歌周报播客',
+    region: 'global',
+    category: 'live',
+    url: 'https://www.npr.org/sections/allsongs/',
+    feedType: 'podcast_rss',
+    feedUrl: 'https://feeds.npr.org/510019/podcast.xml',
+    itemLimit: 10,
+    badge: 'NPR AUDIO',
+    description: 'NPR 新歌精选与 New Music Friday 原声音频直听'
+  },
+
+  // ================= 华语独立 (Sinophone Indie) =================
+  {
+    id: 'streetvoice_blow',
+    name: '吹音乐 Blow',
+    tier: '华语独立 · 街声媒体',
+    region: 'sinophone',
+    category: 'sinophone',
+    url: 'https://blow.streetvoice.com',
+    feedType: 'rss',
+    feedUrl: 'https://blow.streetvoice.com/feed/',
+    itemLimit: 15,
+    badge: '吹音乐 BLOW',
+    description: '街声旗下华语独立音乐前线，发片速报、新歌 MV 与深度对谈'
+  },
+  {
+    id: 'freshmusic',
+    name: 'Freshmusic',
+    tier: '华语乐评 · 新马独立标杆',
+    region: 'sinophone',
+    category: 'sinophone',
+    url: 'https://freshmusic.sg',
+    feedType: 'rss',
+    feedUrl: 'https://freshmusic.sg/feed/',
+    itemLimit: 12,
+    badge: 'FRESHMUSIC',
+    description: '立足新马与华语独立圈的中立乐评、金音/金曲观察与新专推荐'
+  },
+  {
+    id: 'ysolife',
+    name: '乐手巢 YSOLIFE',
+    tier: '华语独立 · 摇滚与现场',
+    region: 'sinophone',
+    category: 'sinophone',
+    url: 'https://ysolife.com',
+    feedType: 'rss',
+    feedUrl: 'https://ysolife.com/feed/',
+    itemLimit: 16,
+    badge: '乐手巢',
+    description: '独立乐团发片、音乐节阵容、独立厂牌与声音器材资讯'
   }
 ];
 
-/** 抓取调优参数（集中管理，便于按信源覆盖） */
+/** 侧栏静态书签：无公开订阅源但值得常逛的独立唱片店与社区 */
+export const CURATED_BOOKMARKS = [
+  { name: 'Boomkat', desc: '曼彻斯特先锋唱片店 Staff Picks', url: 'https://boomkat.com/topten' },
+  { name: 'Bandcamp Daily', desc: '去中心化独立厂牌精选', url: 'https://daily.bandcamp.com/' },
+  { name: 'StreetVoice 街声即时榜', desc: '华语独立新歌排行', url: 'https://streetvoice.com/music/charts/24hr/' },
+  { name: 'NTS Radio', desc: '伦敦地下先锋电台 Mixtapes', url: 'https://www.nts.live/infinite-mixtapes' },
+  { name: 'RYM 2026 Charts', desc: '硬核乐迷年度高分榜', url: 'https://rateyourmusic.com/charts/top/album/2026/' }
+];
+
+/** 抓取与补全调优参数（单一配置入口） */
 export const FETCH_POLICY = {
-  timeoutMs: 20000,      // 单次请求超时（原 8000ms 会误杀 Stereogum）
-  retries: 3,            // 网络层失败重试次数（除 403/404 等确定性失败）
-  backoffMs: 800,        // 退避基数：800 / 1600 / 3200
-  itemLimit: 40,         // 每源保留条目上限（原 25 会丢弃近半内容）
-  maxStaleDays: 45,      // 超过该天数的条目不再计入「实时电波流」
-  enrichLimit: 40,       // 单轮最多精修多少条 Pitchfork 艺人名
-  enrichConcurrency: 5   // 精修请求并发度
+  timeoutMs: 20000,         // 默认单次请求超时
+  retries: 2,               // 网络层失败重试次数（403/404/410 确定性失败不重试）
+  backoffMs: 800,           // 退避基数：800 / 1600ms
+  itemLimit: 30,            // 默认每源保留条目上限（单源可覆写）
+  newHours: 48,             // 首次入库 48 小时内标记为 NEW
+  maxFreshDays: 21,         // 近 21 天视为“近期新声”（原 45 天过宽）
+  enrichLimit: 40,          // 单轮最多精修多少条 Pitchfork 详情页（og:title + 真实分数/BNM/流派）
+  enrichConcurrency: 5,     // Pitchfork 精修并发度
+  previewEnrichLimit: 35,   // 单轮最多向 iTunes Search API 补全多少条 30s 真实试听（规避 429 限流）
+  previewDelayMs: 450,      // iTunes 请求节流间隔（避免触发限流）
+  previewRetryMissDays: 7,  // iTunes 未命中记录 7 天后再重试（等新专上架流媒体）
+  seenRetentionDays: 180    // firstSeenAt 索引保留天数
 };

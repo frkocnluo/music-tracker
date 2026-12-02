@@ -1,115 +1,84 @@
-# SONIC RADAR · Global Avant-Garde & Underground Music Radar
+# SONIC RADAR v2 · 全球与华语独立音乐挖掘雷达
 
-> **Escape algorithmic feeds. Dig directly from the source.**
-> A crate-digging radar that aggregates first-hand releases across global avant-garde, underground labels, and critical consensus.
+> **摆脱算法滞后，直连一手发行、现场演出与华语独立新声。**
+> 零运行时依赖、数据与视图解耦的个人日常挖歌台：30 秒真实试听、连续自动播、48h 新上榜与上次访问增量、本地待听箱与键盘挖歌流。
 
-**Live Site: <https://frkocnluo.github.io/music-tracker/>**
-
----
-
-## Why Sonic Radar?
-
-Traditional music discovery channels (year-end lists, social media reposts, algorithms) suffer from significant latency:
-
-1. **Third-Hand Lag** — by the time an underground release reaches viral social feeds, weeks or months have passed.
-2. **Algorithmic Homogenization** — streaming homepages prioritize playlist payola over genuine artistic breakthroughs.
-
-Sonic Radar reads the sources themselves and shows you what is actually new.
+**在线访问：<https://frkocnluo.github.io/music-tracker/>**
 
 ---
 
-## Sources & Sync Status
+## v2 核心升级（架构升级版）
 
-| Source | Tier | Transport | Status |
-| --- | --- | --- | --- |
-| The Wire | 1st-hand · sound art | RSS (`/news/rss`) | live |
-| The Quietus | 1st-hand · radical independent | RSS (Cloudflare-protected) | **degraded** — see below |
-| Bandcamp Daily | 1st-hand · decentralised curation | RSS | live (flaky TLS → auto-retry) |
-| Pitchfork Reviews | 2nd-hand · critical authority | RSS | live |
-| Stereogum (Album of the Week) | 2nd-hand · core criticism | RSS | live (slow, ~5–30s) |
-| The Needle Drop (Fantano) | 2nd-hand · video criticism | YouTube Atom | live, **playable in-page** |
-| Boomkat | 0th-hand · record shop | none | curated slot only (no public feed, `products.atom` → 403) |
-
-**Honest notes**
-
-- **The Quietus** sits behind a Cloudflare JS challenge: the feed, the WordPress REST API, the sitemap and even the homepage all return HTTP 403 with a `Just a moment...` interstitial — verified with browser, Googlebot, Feedfetcher and curl user agents. The radar therefore **keeps its last successful snapshot** and labels it as stale instead of pretending it is live. It will resume automatically if the WAF is lifted.
-- **Playback is real or explicitly absent.** Only the YouTube-backed source has audio we can legally embed; those entries play for real inside the dock. Everything else **tells you there is no free preview** and hands you the platform links. There is no synthetic "fake preview" tone.
-- **No fabricated scores.** Only platforms we can actually verify are shown (Pitchfork, The Needle Drop, Douban search). RYM / AOTY award no verifiable score from a feed, so they are not displayed.
-
----
-
-## Core Features
-
-- 💽 **Vinyl crate-digging aesthetic** — obsidian dark theme, sliding vinyl on jacket hover, rotating center labels.
-- 🖼️ **Cover art from source CDNs** — Pitchfork, Bandcamp, Stereogum, The Quietus, YouTube thumbnails.
-- ▶️ **Honest player dock** — YouTube entries play in-page (iframe); audio-enclosure entries play via `<audio>`; sources without preview audio say so and surface platform links (`Bandcamp ↗ / Spotify ↗ / YouTube ↗ / 豆瓣 ↗ / Original ↗`).
-- 📡 **Zero-dependency feed pipeline** — native Node.js ESM, no runtime dependencies.
-- 🧬 **Cross-source deduplication** — the same album picked up by Pitchfork *and* Stereogum becomes one card with two badges ("multi-source consensus"), not two duplicated cards.
-- 🩺 **Source health panel** — every feed reports its own status, attempt count and staleness in the sidebar.
-- 🧭 **Publisher metadata first** — genres and artist names come from the publishers' own `<category>` taxonomies where available, falling back to keyword inference only when nothing else exists.
+- **🎧 真实可直听（而非乐评人讲话或合成器假音）**
+  - 构建期通过 **iTunes Search API**（零 Key，支持全球与华语）为发行条目补全 30 秒真实 `.m4a` 试听与高清封面，并跨轮缓存在 `_build/cache.json`；
+  - 接入 **Live on KEXP / NPR Tiny Desk / COLORS / NPR All Songs Considered** 等现场与原生音频播客源；
+  - 底部试听台提供**真实可拖拽进度条、计时器、上一首/下一首、以及 30s 结束自动连播下一张**。
+- **🌏 全球 + 华语独立双视野（14 路信源，移除了停更 3 年的僵尸源）**
+  - 权威乐评：Pitchfork Reviews（单次详情页抓取**真实数字分数 / BNM / BNR / 流派 / 厂牌**）、Stereogum AOTW、The Needle Drop；
+  - 先锋地下：The Quietus、Gorilla vs. Bear、Aquarium Drunkard、Bandcamp Daily（受反爬拦截时保留快照并诚实标注）；
+  - 现场与电台：Live on KEXP、NPR Tiny Desk、COLORS、NPR All Songs Considered；
+  - 华语独立：吹音乐 Blow（街声）、Freshmusic、乐手巢 YSOLIFE。
+- **⚡ 增量感知与本地挖歌工作流**
+  - 基于 `<guid>` 稳定主键与 `firstSeenAt` 索引，区分 **NEW（48h 内首见）** 与 **上次访问后新增（`+N`）**；
+  - 默认进入「发行」视图，将「现场与电台」「专栏资讯」分层，避免新闻特稿冲淡选碟；
+  - 内置本地 **待听箱（Crate）**（含过期归档快照、1 行个人听感笔记、复制 Markdown 清单、JSON 导入导出）、**标已听 + 隐藏已听**、**单源直筛**、**首选听歌平台偏好**与**键盘挖歌流（`J/K` `Space` `N/P` `S` `X` `/`）**。
+- **🧱 数据与视图彻底拆分 & 干净的 Git 历史**
+  - `index.html` 瘦身至 ~11 KB 应用骨架（gzip ~4 KB），数据独立输出为 `data/radar.json`（前端分页加载，首屏 36 条）；
+  - `.github/workflows/update-and-deploy.yml` 切换为官方 **`actions/deploy-pages`** + `actions/cache`，不再向 `master` 回写构建产物。
 
 ---
 
-## Architecture
+## 目录结构
 
 ```
 _build/
-  sources.mjs   # feed topology + FETCH_POLICY tuning knobs
-  fetch.mjs     # concurrent, retrying fetcher; merge-safe cache; entity decoding;
-                # Pitchfork artist enrichment via og:title (cached across runs)
-  data.mjs      # genre inference, cross-source dedup, artist extraction, summaries
-  layout.mjs    # HTML generation (fully escaped), dynamic filters, source health
-  scores.mjs    # verified-score engine (no fabricated numbers)
-  build.mjs     # atomic build; refuses to overwrite a working page with an empty one
-  serve.mjs     # local preview server (path-traversal guarded, gzip)
-  report.mjs    # CI job summary
-  cache.json    # versioned snapshot: per-source status + items + enrichment cache
-.github/workflows/update-and-deploy.yml   # the automation that actually runs
-assets/css/style.css
-assets/js/app.js
+  sources.mjs   # 14 路信源拓扑、唱片店书签与 FETCH_POLICY
+  fetch.mjs     # 并发重试抓取、guid/firstSeenAt 增量、Pitchfork 真实分数精修、iTunes 30s 试听补全
+  data.mjs      # 归一化、跨源共识合并、中英文流派/艺人提取
+  scores.mjs    # 零编造真实评分解析（Pitchfork 数字分/BNM + Fantano 真实打分）
+  layout.mjs    # 轻量 HTML 应用壳（按 CSS/JS 内容哈希打版本，避免无效 diff）
+  build.mjs     # 原子写入 data/radar.json + index.html（空数据保护）
+  serve.mjs     # 本地预览服务（目录穿越防护 + gzip）
+  report.mjs    # CI Job Summary 信源健康度与试听覆盖率报告
+  e2e.mjs       # 零依赖真实浏览器 CDP 交互回归（34 项断言）
+  cache.json    # v3 增量缓存（per-source 状态、enrichment、previewCache、seenIndex）
+data/
+  radar.json    # 构建产物：前端运行时数据源
+assets/
+  css/style.css # Archival Record-Shop 编辑部亮色设计系统
+  js/app.js     # 状态驱动前端、播放器连播队列、待听箱持久化与键盘导航
+.github/workflows/update-and-deploy.yml  # 每 12h 抓取并通过 GitHub Actions 发布 Pages
 ```
-
-### Design rules the pipeline follows
-
-1. **Never destroy data on partial failure.** A failed source keeps its last successful snapshot and is flagged; the cache is written atomically.
-2. **Retry before giving up.** Bandcamp Daily intermittently resets TLS, Stereogum can take 30s. Deterministic failures (403/404) are not retried; transient ones get 3 attempts with exponential backoff.
-3. **Escape all third-party text.** Feed titles and excerpts are untrusted input.
-4. **Don't display what you can't verify.** No invented scores, no invented genres, no fake audio.
 
 ---
 
-## Development
+## 本地开发与验证
 
-Zero runtime dependencies — native Node.js 18+ ESM, vanilla CSS, semantic HTML5:
+零运行时依赖，需要 Node.js 18+（建议 22）：
 
 ```bash
-# 1. Fetch the latest feeds (writes _build/cache.json)
+# 1. 拉取全部信源并补全 Pitchfork 评分与 iTunes 30s 试听
 node _build/fetch.mjs
 
-# 2. Build the static production site (outputs to root index.html)
+# 2. 生成 data/radar.json 与轻量 index.html
 node _build/build.mjs
 
-# 3. Inspect source health
+# 3. 查看信源健康度与试听覆盖率报告
 node _build/report.mjs
 
-# 4. Start the local preview server (port 4174)
+# 4. 启动本地预览服务（http://127.0.0.1:4174）
 node _build/serve.mjs
-# Open http://127.0.0.1:4174
+
+# 5. 运行真实 Chrome/Edge CDP 浏览器交互回归（34 项断言）
+node _build/e2e.mjs
 ```
 
-Or everything at once:
+也可直接用 npm 脚本：`npm run ci` / `npm run dev` / `npm run e2e`。
 
-```bash
-npm run ci     # fetch → build → report
-npm run dev    # build → serve
-```
-
-### Tuning
-
-All fetch knobs live in `FETCH_POLICY` (`_build/sources.mjs`): per-request timeout, retry count, backoff base, per-source item cap, staleness window, and the Pitchfork enrichment budget.
+> **GitHub Pages 发布提示**：由于工作流已从“回写 `master`”切换为 `actions/deploy-pages`，推送后请在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 中将发布源设为 **GitHub Actions**。
 
 ---
 
 ## License
 
-MIT License. Music artwork, audio metadata, and review excerpts are copyright their respective artists, labels, and publications.
+MIT License. 唱片封面、试听音频片段与乐评摘要版权均归原音乐人、厂牌及出版媒体所有。

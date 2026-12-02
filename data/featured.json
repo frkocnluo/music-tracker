@@ -1,0 +1,171 @@
+{
+  "edition": "ISSUE 01 · 2026 年终双榜：PITCHFORK × THE WIRE",
+  "intro": "Pitchfork 和 The Wire 的 2026 年榜都出来了。两家口味一向隔得远，今年却在 Wendy Eisenberg、Boards of Canada 这几张唱片上撞了车。这一期挑了 11 张，放在一起听听看。",
+  "rows": [
+    {
+      "layout": "diptych-centered",
+      "items": [
+        {
+          "id": "feat-2026-tinashe-popstar",
+          "title": "Popstar",
+          "artist": "Tinashe",
+          "year": "2026",
+          "genres": ["Pitchfork #1", "Pop / R&B"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/26/5a/33265a39-a36e-9455-716c-0e63a9173b29/075679570758.jpg/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/9b/12/049b12f8-836f-8c34-9c5c-f2aa51819d5f/mzaf_7672359453511026379.plus.aac.p.m4a",
+          "previewTrack": "Popstar",
+          "url": "https://music.apple.com/us/album/popstar/6789739137?i=6789739161&uo=4",
+          "note": "Pitchfork 今年把第一给了 Tinashe（9.0 BNM）。整张听下来其实挺克制，没有硬往大流行上靠，反而藏了不少适合戴耳机听的 R&B 和俱乐部细节。"
+        },
+        {
+          "id": "feat-2026-boc-inferno",
+          "title": "Inferno",
+          "artist": "Boards of Canada",
+          "year": "2026",
+          "genres": ["The Wire #2", "Pitchfork #27"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/ec/17/9fec1724-4e6f-10e0-9baf-a1a2583bd90a/mzaf_3004279600850246427.plus.aac.p.m4a",
+          "previewTrack": "Father And Son",
+          "url": "https://music.apple.com/us/album/father-and-son/1890015523?i=1890015528&uo=4",
+          "note": "等了十三年，Warp Records 终于发了他们的第五张正式专辑。磁带失真、模糊的人声采样和沉闷的模拟合成器全都在，听两秒就知道是那对苏格兰兄弟。"
+        }
+      ]
+    },
+    {
+      "layout": "solo-editorial",
+      "items": [
+        {
+          "id": "feat-2026-wendy-eisenberg",
+          "kicker": "THE WIRE #1 × PITCHFORK #4",
+          "title": "Wendy Eisenberg",
+          "artist": "Wendy Eisenberg",
+          "year": "2026",
+          "genres": ["Joyful Noise", "Avant-Folk"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/be/c4/1abec466-45aa-9e41-62e9-4b9ead9af44f/61214.jpg/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/93/2a/ec932a31-5c63-6be3-d18c-c09c1f8328a2/mzaf_12231327839167718832.plus.aac.p.m4a",
+          "previewTrack": "Will You Dare",
+          "url": "https://music.apple.com/us/album/will-you-dare/1865963435?i=1865963773&uo=4",
+          "note": "今年少见的一张在 The Wire 排第一、Pitchfork 排第四的专辑。以前听 Wendy Eisenberg，大多是噪音、自由即兴和各种很拗口的吉他技巧；到了这张同名作，她直接写起了结构规整的民谣和情歌。Mari Rubio 写的弦乐占了很大篇幅，和她原本偏冷峻的弹奏凑在一起意外地顺耳。实验出身的人跑来做旋律，往往容易显得别扭，这张倒是很松弛，两家媒体同时买账也不算奇怪。"
+        }
+      ]
+    },
+    {
+      "layout": "triptych-staggered",
+      "items": [
+        {
+          "id": "feat-2026-underscores-u",
+          "title": "U",
+          "artist": "underscores",
+          "year": "2026",
+          "genres": ["Pitchfork #2", "Hyperpop"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e9/68/34e9680c-152b-9fc6-07e7-8f253e76d8f2/810090098852_Cover.jpg/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/c6/9f/4bc69fae-c768-fe10-60f0-64133a7072ea/mzaf_987530370203136836.plus.aac.p.m4a",
+          "previewTrack": "The Peace",
+          "url": "https://music.apple.com/us/album/the-peace/1878382378?i=1878382600&uo=4",
+          "note": "Pitchfork 排在第二（8.6 BNM）。比起上一张《Wallsocket》那种塞满设定的叙事，这次干脆利落得多，hyperpop 和舞池节拍直接往脸上推。"
+        },
+        {
+          "id": "feat-2026-aldous-harding",
+          "title": "Train on the Island",
+          "artist": "Aldous Harding",
+          "year": "2026",
+          "genres": ["Pitchfork #5", "The Wire #19"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/87/11/7187119a-dca7-bc82-6bd8-e369a982bad0/191400087378.png/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/64/73/956473ce-48c4-b1e5-745e-e7aa68547877/mzaf_13985145360612789859.plus.aac.p.m4a",
+          "previewTrack": "Train on the Island",
+          "url": "https://music.apple.com/us/album/train-on-the-island/1876846303?i=1876846400&uo=4",
+          "note": "4AD 出品，两张榜都上了。配器省到不能再省，全靠她收放很怪的唱腔撑着，听起来冷清又有点神经质。"
+        },
+        {
+          "id": "feat-2026-cameron-winter",
+          "title": "Live at Carnegie Hall",
+          "artist": "Cameron Winter",
+          "year": "2026",
+          "genres": ["Pitchfork #3", "Live Solo"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/53/32/9b5332d5-2153-6fc5-56f1-d8d982d84f50/5400863199760_Cover.jpg/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/98/3f/08983f20-f9be-2688-6207-64bbe40edf9f/mzaf_13006774530519814357.plus.aac.p.m4a",
+          "previewTrack": "Try as I May (Live at Carnegie Hall)",
+          "url": "https://music.apple.com/us/album/try-as-i-may-live-at-carnegie-hall/6801645193?i=6801645411&uo=4",
+          "note": "Geese 主唱在 Carnegie Hall 的钢琴独奏实录，同期还有 Paul Thomas Anderson 拍的现场片。没乐队垫底，他那把沙哑嗓子在空荡荡的音乐厅里反而更有压迫感。"
+        }
+      ]
+    },
+    {
+      "layout": "triptych-equal",
+      "items": [
+        {
+          "id": "feat-2026-sarah-davachi",
+          "title": "The Will of Tongues",
+          "artist": "Sarah Davachi",
+          "year": "2026",
+          "genres": ["The Wire #3", "Drone / Organ"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/17/88/5217880c-15fd-edd0-dd1b-85b0daf044eb/5056818809552.png/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/81/3e/07813e31-7cba-8f19-48b4-2944418c47c7/mzaf_9267772760367943348.plus.aac.p.m4a",
+          "previewTrack": "The First Tuning",
+          "url": "https://music.apple.com/us/album/the-first-tuning/6768430845?i=6768431367&uo=4",
+          "note": "The Wire 第三名，Late Music 发行，三张黑胶加起来超过两小时。录了北美和荷兰几座老管风琴，混着合唱团和微音程室内乐，急着赶路时听不进去，得留出整块时间。"
+        },
+        {
+          "id": "feat-2026-tara-clerkin-trio",
+          "title": "Somewhere Good",
+          "artist": "Tara Clerkin Trio",
+          "year": "2026",
+          "genres": ["The Wire #6", "Pitchfork #22"],
+          "aspect": "1 / 1",
+          "images": [
+            "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/11/92/70119289-12e1-a4e7-9a76-263603d72b26/5037300564623.jpg/1200x1200bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/a1/47/6da14759-fbb1-efb4-6479-7f71bcdb7674/5037300571331.jpg/1200x1200bb.jpg"
+          ],
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/6e/78/2d6e7841-5c3b-503d-a3d1-440d18888f8a/mzaf_7931868386200678615.plus.aac.p.m4a",
+          "previewTrack": "Lazy Daisy",
+          "url": "https://music.apple.com/us/album/lazy-daisy/1878495025?i=1878495423&uo=4",
+          "note": "Bristol 三人组的第二张长专辑，World of Echo 发行。trip-hop、dub 和带点倦意的爵士混在一块，音量不大，但编曲里的怪点子挺多。"
+        },
+        {
+          "id": "feat-2026-sml",
+          "title": "Spontaneous Music Live",
+          "artist": "SML",
+          "year": "2026",
+          "genres": ["The Wire #7", "Pitchfork #11"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/1c/09/681c0986-b2c7-e635-32e4-d3df7db65bd9/125793.jpg/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/4e/c0/5c4ec0ce-59ec-0410-f884-bbfd0a0128d3/mzaf_10681900227971625835.plus.aac.p.m4a",
+          "previewTrack": "The Drums",
+          "url": "https://music.apple.com/us/album/the-drums/1892919451?i=1892919453&uo=4",
+          "note": "International Anthem 厂牌。洛杉矶五人组在 Zebulon 演了三晚剪出来的实录，整张只有两首长曲，靠反复推进的 krautrock 鼓点和即兴管乐把人往里拽。"
+        }
+      ]
+    },
+    {
+      "layout": "diptych-bleed",
+      "items": [
+        {
+          "id": "feat-2026-lrain-fata-morgana",
+          "title": "fata morgana",
+          "artist": "L’Rain",
+          "year": "2026",
+          "genres": ["The Wire #4", "Pitchfork #16"],
+          "aspect": "1 / 1",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/8c/f8/548cf866-dc88-335a-1fb1-234a516796fa/184923139266_cover.jpg/1200x1200bb.jpg",
+          "audioSrc": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/71/1a/5d711a28-f390-c42a-7039-c31801da7616/mzaf_3419299396108927203.plus.aac.p.m4a",
+          "previewTrack": "elmyra",
+          "url": "https://music.apple.com/us/album/elmyra/6768756916?i=6768757466&uo=4",
+          "note": "Taja Cheek 从 2017 年开始做的四部曲终于收尾，Mexican Summer 发行。磁带拼贴、neo-soul 和噪音吉他叠得很满，听着乱，情绪却一直在线。"
+        },
+        {
+          "entryId": "sr-2u36bp",
+          "genres": ["Pitchfork #19", "8.5 BNM"],
+          "aspect": "1 / 1",
+          "note": "Pitchfork 排第十九，也是本站实时雷达刚抓到的 8.5 BNM。Bradford Cox 这几年少见的安静唱片，很多低声吟唱和散落的声响拼贴。"
+        }
+      ]
+    }
+  ]
+}

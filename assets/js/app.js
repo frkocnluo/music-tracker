@@ -40,6 +40,23 @@
     return /^https?:\/\//i.test(u) ? u : '#';
   }
 
+  function safeAssetUrl(u) {
+    if (!u || typeof u !== 'string') return '';
+    const trimmed = u.trim();
+    if (!trimmed) return '';
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-z0-9_./-]+$/i.test(trimmed) && !trimmed.includes('..') && !trimmed.startsWith('//')) {
+      return trimmed;
+    }
+    return '';
+  }
+
+  function safeAspect(v, fallback = '1 / 1') {
+    if (!v) return fallback;
+    const s = String(v).trim();
+    return /^\d+(\.\d+)?(\s*\/\s*\d+(\.\d+)?)?$/.test(s) ? s : fallback;
+  }
+
   function initials(str) {
     const s = String(str || '').trim();
     if (!s) return 'SR';
@@ -132,12 +149,27 @@
    * 运行时状态
    * ------------------------------------------------------------------ */
 
+  const VALID_VIEWS = ['featured', 'releases', 'live', 'editorial', 'crate'];
+  const VALID_FEATURED_LAYOUTS = new Set([
+    'diptych-centered',
+    'triptych-equal',
+    'triptych-staggered',
+    'diptych-bleed',
+    'solo-editorial'
+  ]);
+
   let payload = null;
   let entryMap = new Map();
   let searchCache = new Map();
 
+  let featuredConfig = null;
+  let featuredRows = [];
+  let featuredEntries = [];
+  let featuredEntryMap = new Map();
+  const frameIndexMap = new Map();
+
   const filter = {
-    view: 'releases',
+    view: 'featured',
     region: 'all',
     status: 'all',
     genre: 'all',
@@ -197,9 +229,23 @@
    * ------------------------------------------------------------------ */
 
   function readHashIntoFilter() {
-    const p = new URLSearchParams(location.hash.slice(1));
+    const raw = location.hash.slice(1).trim();
+    if (!raw) {
+      filter.view = 'featured';
+      return;
+    }
+    if (VALID_VIEWS.includes(raw)) {
+      filter.view = raw;
+      return;
+    }
+    const p = new URLSearchParams(raw);
     const v = p.get('view');
-    if (['releases', 'live', 'editorial', 'crate'].includes(v)) filter.view = v;
+    if (VALID_VIEWS.includes(v)) {
+      filter.view = v;
+    } else if (['region', 'status', 'genre', 'source', 'sort', 'q', 'layout'].some((k) => p.has(k))) {
+      // 兼容旧版筛选书签（无 view 参数但含过滤条件）
+      filter.view = 'releases';
+    }
     const r = p.get('region');
     if (['all', 'global', 'sinophone'].includes(r)) filter.region = r;
     const st = p.get('status');
@@ -214,8 +260,12 @@
   }
 
   function writeFilterToHash() {
+    if (filter.view === 'featured') {
+      const bare = location.pathname + location.search;
+      if (location.hash) history.replaceState(null, '', bare);
+      return;
+    }
     const p = new URLSearchParams();
-    if (filter.view !== 'releases') p.set('view', filter.view);
     if (filter.region !== 'all') p.set('region', filter.region);
     if (filter.status !== 'all') p.set('status', filter.status);
     if (filter.genre !== 'all') p.set('genre', filter.genre);
@@ -223,8 +273,17 @@
     if (filter.sort !== 'new') p.set('sort', filter.sort);
     if (filter.q) p.set('q', filter.q);
     if (userState.layoutMode === 'list') p.set('layout', 'list');
-    const next = p.toString() ? `#${p}` : location.pathname + location.search;
-    history.replaceState(null, '', next);
+
+    let nextHash;
+    if (p.toString()) {
+      const full = new URLSearchParams();
+      full.set('view', filter.view);
+      for (const [k, v] of p.entries()) full.set(k, v);
+      nextHash = `#${full}`;
+    } else {
+      nextHash = `#${filter.view}`;
+    }
+    history.replaceState(null, '', nextHash);
   }
 
   /* ------------------------------------------------------------------ *
@@ -235,7 +294,7 @@
     return Object.entries(userState.saved)
       .sort((a, b) => String(b[1]?.savedAt || '').localeCompare(String(a[1]?.savedAt || '')))
       .map(([id, rec]) => {
-        const live = entryMap.get(id);
+        const live = entryMap.get(id) || featuredEntryMap.get(id);
         if (live) return live;
         const snap = rec?.snapshot;
         if (!snap) return null;
@@ -250,6 +309,78 @@
         };
       })
       .filter(Boolean);
+  }
+
+  function resolveFeaturedData(raw) {
+    featuredConfig = raw && typeof raw === 'object' ? raw : null;
+    featuredRows = [];
+    featuredEntries = [];
+    featuredEntryMap = new Map();
+    if (!featuredConfig || !Array.isArray(featuredConfig.rows)) return;
+
+    let itemOrder = 0;
+    featuredConfig.rows.forEach((row, rowIdx) => {
+      if (!row || !Array.isArray(row.items) || !row.items.length) return;
+      const layout = VALID_FEATURED_LAYOUTS.has(row.layout) ? row.layout : 'diptych-centered';
+      const defaultAspect = '1 / 1';
+
+      const resolvedItems = row.items
+        .map((item, colIdx) => {
+          if (!item || typeof item !== 'object') return null;
+          const base = item.entryId ? entryMap.get(item.entryId) : null;
+          const id = base ? base.id : String(item.id || item.entryId || `feat-${rowIdx}-${colIdx}`);
+          const coverCandidate = item.coverOverride || item.cover || (Array.isArray(item.images) && item.images[0]) || base?.coverArt || '';
+          const coverArt = safeAssetUrl(coverCandidate);
+          const rawImages = Array.isArray(item.images) && item.images.length
+            ? item.images.map(safeAssetUrl).filter(Boolean)
+            : (coverArt ? [coverArt] : []);
+
+          const audioSrc = item.audioSrc || base?.audioSrc || '';
+          const embedId = item.embedId || base?.embedId || '';
+          const embedKind = item.embedId ? 'music' : (base?.embedKind || (embedId ? 'music' : undefined));
+          const title = item.title || base?.title || 'Untitled';
+          const artist = item.artist ?? base?.artist ?? '';
+          const year = item.year ? String(item.year) : (base?.releaseDate ? String(base.releaseDate).slice(0, 4) : '');
+          const releaseDate = item.releaseDate || base?.releaseDate || (item.year ? String(item.year) : '');
+          const genres = Array.isArray(item.genres) && item.genres.length ? item.genres : (base?.genres || []);
+          const originalUrl = item.url || base?.originalUrl || '';
+
+          const resolved = {
+            ...(base || {}),
+            id,
+            title,
+            artist,
+            year,
+            releaseDate,
+            genres,
+            label: item.label || base?.label || '',
+            kicker: item.kicker || '',
+            note: item.note || '',
+            aspect: safeAspect(item.aspect, defaultAspect),
+            coverArt: rawImages[0] || coverArt,
+            images: rawImages,
+            audioSrc,
+            previewTrack: item.previewTrack || base?.previewTrack || '',
+            embedId,
+            embedKind,
+            originalUrl,
+            itemType: base?.itemType || 'release',
+            itemTypeLabel: base?.itemTypeLabel || 'FEATURED',
+            hasMusicAudio: Boolean(audioSrc || (embedId && embedKind === 'music')),
+            hasAnyPlayable: Boolean(audioSrc || embedId),
+            featuredIdx: itemOrder++
+          };
+
+          featuredEntries.push(resolved);
+          featuredEntryMap.set(resolved.id, resolved);
+          return resolved;
+        })
+        .filter(Boolean);
+
+      if (resolvedItems.length) {
+        featuredRows.push({ layout, items: resolvedItems });
+      }
+    });
   }
 
   function isNewSinceLastVisit(entry) {
@@ -372,8 +503,9 @@
     const { action: playAction, label: playLabel } = getPlayMeta(entry);
 
     const coverBg = entry.coverGradient ? ` style="background:${esc(entry.coverGradient)}"` : '';
-    const coverImg = entry.coverArt
-      ? `<img src="${esc(safeUrl(entry.coverArt))}" alt="${esc(entry.title)}" class="cover-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+    const coverSrc = safeAssetUrl(entry.coverArt);
+    const coverImg = coverSrc
+      ? `<img src="${esc(coverSrc)}" alt="${esc(entry.title)}" class="cover-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
       : '';
 
     const primarySrc = (entry.sources || [])[0];
@@ -470,7 +602,7 @@
     ].filter(Boolean).join(' ');
 
     return `
-<article class="${rowCls}" data-id="${esc(entry.id)}" data-idx="${idx}" data-cover="${esc(safeUrl(entry.coverArt || ''))}">
+<article class="${rowCls}" data-id="${esc(entry.id)}" data-idx="${idx}" data-cover="${esc(safeAssetUrl(entry.coverArt || '') || '#')}">
   <div>
     ${playAction
       ? `<button type="button" class="list-play-btn" data-action="${playAction}" aria-label="${isPlaying ? '暂停' : '试听'} ${esc(entry.title)}">${isPlaying ? '❚❚' : '▶'}</button>`
@@ -539,7 +671,7 @@
     if (railRight) railRight.classList.toggle('has-alert', degraded.length > 0);
     const banner = $('#degrade-banner');
     if (banner) {
-      if (degraded.length >= 3) {
+      if (filter.view !== 'featured' && degraded.length >= 3) {
         banner.hidden = false;
         banner.innerHTML =
           `<strong>信源告警</strong>` +
@@ -628,6 +760,13 @@
   }
 
   function syncToolbarState() {
+    const isFeatured = filter.view === 'featured';
+    document.body.dataset.view = filter.view;
+
+    const headSub = $('#head-sub');
+    if (headSub) headSub.hidden = isFeatured;
+    if (isFeatured) setFilterPanelOpen(false);
+
     $$('.view-tab').forEach((b) => {
       const on = b.dataset.view === filter.view;
       b.classList.toggle('active', on);
@@ -694,21 +833,177 @@
     renderHeaderAndCounts();
   }
 
+  /* ------------------------------------------------------------------ *
+   * Polytechnic 式大画幅手动策展首页渲染
+   * ------------------------------------------------------------------ */
+
+  function renderFeaturedPlate(item) {
+    const isSaved = Boolean(userState.saved[item.id]);
+    const isPlaying = player.entryId === item.id && player.playing;
+    const { action: playAction } = getPlayMeta(item);
+    const images = item.images || [];
+    const totalFrames = images.length;
+    const frameIdx = totalFrames > 0 ? ((frameIndexMap.get(item.id) || 0) % totalFrames + totalFrames) % totalFrames : 0;
+    const activeSrc = images[frameIdx] || '';
+    const origHref = safeUrl(item.originalUrl);
+    const hasLink = origHref !== '#';
+
+    const imgHtml = activeSrc
+      ? `<img src="${esc(activeSrc)}" alt="${esc(item.title)}" class="featured-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : '';
+
+    const frameControls = totalFrames > 1
+      ? `<span class="featured-frame-counter">${frameIdx + 1} / ${totalFrames}</span>` +
+        `<button type="button" class="featured-frame-btn prev" data-feat-action="prev-frame" aria-label="上一张图">‹</button>` +
+        `<button type="button" class="featured-frame-btn next" data-feat-action="next-frame" aria-label="下一张图">›</button>`
+      : '';
+
+    const actionsHtml =
+      `<div class="featured-plate-actions">` +
+      (playAction ? `<button type="button" class="fp-act-btn is-play" data-feat-action="${playAction}">${isPlaying ? '❚❚ 暂停' : '▶ 试听'}</button>` : '') +
+      `<button type="button" class="fp-act-btn${isSaved ? ' is-saved' : ''}" data-feat-action="toggle-save" aria-pressed="${isSaved}">${isSaved ? '★ 已收' : '+ 待听箱'}</button>` +
+      (hasLink ? `<a href="${esc(origHref)}" target="_blank" rel="noopener noreferrer" class="fp-act-btn">↗ 原页</a>` : '') +
+      `</div>`;
+
+    return `
+  <div class="featured-plate${playAction ? ' is-playable' : ''}" style="--aspect:${esc(item.aspect)}"${playAction ? ` data-feat-action="${playAction}"` : ''}>
+    ${imgHtml}
+    <span class="featured-fallback" aria-hidden="true">${esc(initials(item.artist || item.title))}</span>
+    ${frameControls}
+    ${actionsHtml}
+  </div>`;
+  }
+
+  function renderFeaturedItem(item, rowLayout) {
+    const isSaved = Boolean(userState.saved[item.id]);
+    const isPlaying = player.entryId === item.id && player.playing;
+    const isCurrent = player.entryId === item.id;
+    const isFocused = item.featuredIdx === focusedIndex;
+    const { action: playAction } = getPlayMeta(item);
+    const origHref = safeUrl(item.originalUrl);
+    const hasLink = origHref !== '#';
+    const metaTags = [...(item.genres || []).slice(0, 2), item.year].filter(Boolean).join(' · ');
+
+    const cls = [
+      'featured-item',
+      isCurrent ? 'is-playing' : '',
+      isFocused ? 'is-focused' : ''
+    ].filter(Boolean).join(' ');
+
+    if (rowLayout === 'solo-editorial') {
+      return `
+<article class="${cls}" data-id="${esc(item.id)}" data-idx="${item.featuredIdx}">
+  <div class="featured-visual">
+    ${renderFeaturedPlate(item)}
+  </div>
+  <div class="featured-editorial-panel">
+    <div class="featured-ed-kicker">
+      <span>${esc(item.kicker || '策展特写')}</span>
+      ${metaTags ? `<span>${esc(metaTags)}</span>` : ''}
+    </div>
+    <h2 class="featured-ed-title">
+      ${hasLink ? `<a href="${esc(origHref)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>` : esc(item.title)}
+    </h2>
+    ${item.artist ? `<div class="featured-ed-artist">${esc(item.artist)}</div>` : ''}
+    ${item.note ? `<p class="featured-ed-note">${esc(item.note)}</p>` : ''}
+    <div class="featured-ed-actions">
+      ${playAction ? `<button type="button" class="featured-ed-btn is-play" data-feat-action="${playAction}">${isPlaying ? '❚❚ 暂停' : '▶ 试听'}</button>` : ''}
+      <button type="button" class="featured-ed-btn${isSaved ? ' is-saved' : ''}" data-feat-action="toggle-save" aria-pressed="${isSaved}">${isSaved ? '★ 已在待听箱' : '+ 加入待听箱'}</button>
+      ${hasLink ? `<a href="${esc(origHref)}" target="_blank" rel="noopener noreferrer" class="featured-ed-btn">原页 ↗</a>` : ''}
+    </div>
+  </div>
+</article>`;
+    }
+
+    const titleInner = hasLink
+      ? `<a href="${esc(origHref)}" target="_blank" rel="noopener noreferrer" class="featured-title">${esc(item.title)}</a>`
+      : `<span class="featured-title">${esc(item.title)}</span>`;
+
+    return `
+<article class="${cls}" data-id="${esc(item.id)}" data-idx="${item.featuredIdx}">
+  ${renderFeaturedPlate(item)}
+  <div class="featured-caption">
+    <div class="featured-title-line">
+      ${titleInner}
+      ${item.artist ? `<span class="featured-artist">${esc(item.artist)}</span>` : ''}
+    </div>
+    ${item.note || metaTags ? `
+    <div class="featured-meta-line">
+      <span class="featured-note" title="${esc(item.note || '')}">${esc(item.note || '')}</span>
+      ${metaTags ? `<span class="featured-tags">${esc(metaTags)}</span>` : ''}
+    </div>` : ''}
+  </div>
+</article>`;
+  }
+
+  function renderFeatured() {
+    const canvas = $('#featured-canvas');
+    if (!canvas) return;
+    if (!featuredRows.length) {
+      canvas.innerHTML =
+        `<div class="empty-state">尚未配置 data/featured.json 策展内容，点击顶部「发行」进入完整档案。</div>`;
+      return;
+    }
+
+    const total = payload?.meta?.totalEntries || 0;
+    const playableTotal = payload?.meta?.counts?.playable || 0;
+
+    const editionHtml = (featuredConfig?.edition || featuredConfig?.intro)
+      ? `<div class="featured-edition">` +
+        (featuredConfig.edition ? `<span class="featured-edition-tag">${esc(featuredConfig.edition)}</span>` : '') +
+        (featuredConfig.intro ? `<p class="featured-edition-intro">${esc(featuredConfig.intro)}</p>` : '') +
+        `</div>`
+      : '';
+
+    const spreadsHtml = featuredRows
+      .map(
+        (row) =>
+          `<div class="featured-row" data-row-layout="${esc(row.layout)}">` +
+          row.items.map((item) => renderFeaturedItem(item, row.layout)).join('') +
+          `</div>`
+      )
+      .join('');
+
+    const ctaHtml = `
+<div class="featured-archive-cta">
+  <button type="button" class="featured-archive-btn" id="enter-archive-btn">
+    <span class="featured-archive-label">进入完整雷达档案 (${total}+) →</span>
+    <span class="featured-archive-sub">RELEASES · LIVE · EDITORIAL · ${playableTotal} PLAYABLE</span>
+  </button>
+</div>`;
+
+    canvas.innerHTML = `${editionHtml}<div class="featured-spreads">${spreadsHtml}</div>${ctaHtml}`;
+  }
+
   function renderGrid({ resetPage = false } = {}) {
     if (resetPage) {
       renderedCount = PAGE_SIZE;
       focusedIndex = -1;
     }
-    visibleEntries = computeFiltered();
     syncToolbarState();
     writeFilterToHash();
 
+    const featuredCanvas = $('#featured-canvas');
     const grid = $('#release-grid');
     const empty = $('#empty-state');
     const loadWrap = $('#load-more-wrap');
     const resCount = $('#result-count');
     const hoverPrev = $('#list-hover-preview');
     if (hoverPrev) hoverPrev.hidden = true;
+
+    if (filter.view === 'featured') {
+      if (featuredCanvas) featuredCanvas.hidden = false;
+      if (grid) grid.hidden = true;
+      if (empty) empty.hidden = true;
+      if (loadWrap) loadWrap.hidden = true;
+      renderFeatured();
+      return;
+    }
+
+    if (featuredCanvas) featuredCanvas.hidden = true;
+    if (grid) grid.hidden = false;
+
+    visibleEntries = computeFiltered();
 
     const isList = userState.layoutMode === 'list';
     grid.dataset.layout = userState.layoutMode;
@@ -743,7 +1038,7 @@
    * ------------------------------------------------------------------ */
 
   function findEntryById(id) {
-    return entryMap.get(id) || getCrateEntries().find((e) => e.id === id) || null;
+    return entryMap.get(id) || featuredEntryMap.get(id) || getCrateEntries().find((e) => e.id === id) || null;
   }
 
   function toggleSave(id) {
@@ -839,7 +1134,8 @@
    * ------------------------------------------------------------------ */
 
   function getPlayableQueue() {
-    return visibleEntries.filter((e) => e.hasAnyPlayable);
+    const list = filter.view === 'featured' ? featuredEntries : visibleEntries;
+    return list.filter((e) => e.hasAnyPlayable);
   }
 
   function syncDockButtons() {
@@ -883,6 +1179,14 @@
       if (txtBtn) txtBtn.textContent = isMe && on ? '❚❚ 暂停' : '▶ 试听';
       const listBtn = card.querySelector('.list-play-btn:not(.disabled)');
       if (listBtn) listBtn.textContent = isMe && on ? '❚❚' : '▶';
+    });
+
+    $$('.featured-item').forEach((itemEl) => {
+      const isMe = itemEl.dataset.id === player.entryId;
+      itemEl.classList.toggle('is-playing', isMe);
+      itemEl.querySelectorAll('.is-play').forEach((pBtn) => {
+        pBtn.textContent = isMe && on ? '❚❚ 暂停' : '▶ 试听';
+      });
     });
   }
 
@@ -1025,15 +1329,78 @@
 
     $('#brand-reset')?.addEventListener('click', (e) => {
       e.preventDefault();
-      Object.assign(filter, { view: 'releases', region: 'all', status: 'all', genre: 'all', source: '', sort: 'new', q: '' });
+      const homeView = featuredRows.length ? 'featured' : 'releases';
+      Object.assign(filter, { view: homeView, region: 'all', status: 'all', genre: 'all', source: '', sort: 'new', q: '' });
       renderDrawerContent();
       renderGrid({ resetPage: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     $('#rail-top-btn')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     $('#since-visit-btn')?.addEventListener('click', () => {
+      if (filter.view === 'featured') filter.view = 'releases';
       filter.status = filter.status === 'since' ? 'all' : 'since';
+      renderGrid({ resetPage: true });
+    });
+
+    // 大画幅策展首页委托（点击试听 / 收藏 / 多图翻页 / 底部进档案）
+    $('#featured-canvas')?.addEventListener('click', (e) => {
+      if (e.target.closest('#enter-archive-btn')) {
+        filter.view = 'releases';
+        openMenuCardId = null;
+        renderGrid({ resetPage: true });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const actionEl = e.target.closest('[data-feat-action]');
+      const itemEl = e.target.closest('.featured-item');
+      if (!itemEl || !actionEl) return;
+      // 避免点击动作条内的外链触发底下的画幅播放
+      if (e.target.closest('a')) return;
+
+      const id = itemEl.dataset.id;
+      const act = actionEl.dataset.featAction;
+
+      if (act === 'prev-frame' || act === 'next-frame') {
+        e.stopPropagation();
+        const item = featuredEntryMap.get(id);
+        if (!item || !item.images || item.images.length < 2) return;
+        const total = item.images.length;
+        const cur = frameIndexMap.get(id) || 0;
+        const next = (cur + (act === 'next-frame' ? 1 : -1) + total) % total;
+        frameIndexMap.set(id, next);
+        const plate = itemEl.querySelector('.featured-plate');
+        if (plate) {
+          let img = plate.querySelector('.featured-img');
+          if (!img) {
+            img = document.createElement('img');
+            img.className = 'featured-img';
+            img.alt = item.title;
+            img.loading = 'lazy';
+            img.referrerPolicy = 'no-referrer';
+            img.onerror = () => img.remove();
+            plate.prepend(img);
+          }
+          img.src = item.images[next];
+          const counter = plate.querySelector('.featured-frame-counter');
+          if (counter) counter.textContent = `${next + 1} / ${total}`;
+        }
+      } else if (act === 'play-primary') {
+        e.stopPropagation();
+        playEntry(id);
+      } else if (act === 'play-review') {
+        e.stopPropagation();
+        playEntry(id, { preferReviewVideo: true });
+      } else if (act === 'toggle-save') {
+        e.stopPropagation();
+        toggleSave(id);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      readHashIntoFilter();
       renderGrid({ resetPage: true });
     });
 
@@ -1202,6 +1569,7 @@
       if (srcBtn) {
         const sid = srcBtn.dataset.pickSource;
         filter.source = filter.source === sid ? '' : sid;
+        if (filter.view === 'featured') filter.view = 'releases';
         renderDrawerContent();
         renderGrid({ resetPage: true });
         if (filter.source && visibleEntries.length === 0) {
@@ -1348,20 +1716,28 @@
       }
       if (inField || e.metaKey || e.ctrlKey || e.altKey) return;
 
+      const activeList = filter.view === 'featured' ? featuredEntries : visibleEntries;
+
       if (e.key === '/') {
         e.preventDefault();
+        if (filter.view === 'featured') {
+          filter.view = 'releases';
+          renderGrid({ resetPage: true });
+        }
         $('#search-input')?.focus();
       } else if (e.key === '?') {
         e.preventDefault();
         togglePop();
       } else if (e.key === 'f' || e.key === 'F') {
+        if (filter.view === 'featured') return;
         setFilterPanelOpen($('#filter-panel')?.hidden);
       } else if (e.key === 'v' || e.key === 'V') {
+        if (filter.view === 'featured') return;
         userState.layoutMode = userState.layoutMode === 'grid' ? 'list' : 'grid';
         persistUserState();
         renderGrid();
       } else if (e.key === 'j' || e.key === 'J') {
-        const limit = Math.min(renderedCount, visibleEntries.length);
+        const limit = filter.view === 'featured' ? activeList.length : Math.min(renderedCount, activeList.length);
         if (!limit) return;
         focusedIndex = Math.min(limit - 1, focusedIndex + 1);
         highlightFocusedCard();
@@ -1371,7 +1747,7 @@
         highlightFocusedCard();
       } else if (e.key === ' ') {
         e.preventDefault();
-        const target = visibleEntries[focusedIndex];
+        const target = activeList[focusedIndex];
         if (target && target.id !== player.entryId && target.hasAnyPlayable) playEntry(target.id);
         else togglePlayCurrentOrFirst();
       } else if (e.key === 'n' || e.key === 'N') {
@@ -1379,17 +1755,18 @@
       } else if (e.key === 'p' || e.key === 'P') {
         stepQueue(-1);
       } else if (e.key === 's' || e.key === 'S') {
-        const id = visibleEntries[focusedIndex]?.id || player.entryId;
+        const id = activeList[focusedIndex]?.id || player.entryId;
         if (id) toggleSave(id);
       } else if (e.key === 'x' || e.key === 'X') {
-        const id = visibleEntries[focusedIndex]?.id || player.entryId;
+        const id = activeList[focusedIndex]?.id || player.entryId;
         if (id) toggleListened(id);
       }
     });
   }
 
   function highlightFocusedCard() {
-    $$('.release-card').forEach((card) => {
+    const sel = filter.view === 'featured' ? '.featured-item' : '.release-card';
+    $$(sel).forEach((card) => {
       const on = Number(card.dataset.idx) === focusedIndex;
       card.classList.toggle('is-focused', on);
       if (on) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -1400,18 +1777,28 @@
     readHashIntoFilter();
     bindEvents();
 
-    try {
-      const res = await fetch('./data/radar.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      payload = await res.json();
-    } catch (err) {
-      const grid = $('#release-grid');
-      if (grid) {
-        grid.innerHTML = `<div class="empty-state">无法加载 data/radar.json（${esc(err.message)}）。请先运行 <code>node _build/serve.mjs</code>。</div>`;
+    const featHash = document.body.dataset.featuredHash || '';
+    const featuredUrl = featHash ? `./data/featured.json?h=${encodeURIComponent(featHash)}` : './data/featured.json';
+
+    const [radarRes, featuredRaw] = await Promise.all([
+      fetch('./data/radar.json', { cache: 'no-cache' })
+        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+        .catch((err) => ({ __error: err })),
+      fetch(featuredUrl, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    ]);
+
+    if (radarRes?.__error) {
+      const target = $('#featured-canvas') || $('#release-grid');
+      if (target) {
+        target.hidden = false;
+        target.innerHTML = `<div class="empty-state">无法加载 data/radar.json（${esc(radarRes.__error.message)}）。请先运行 <code>node _build/serve.mjs</code>。</div>`;
       }
       return;
     }
 
+    payload = radarRes;
     entryMap = new Map((payload.entries || []).map((e) => [e.id, e]));
     searchCache = new Map(
       (payload.entries || []).map((e) => [
@@ -1430,10 +1817,18 @@
       ])
     );
 
+    resolveFeaturedData(featuredRaw);
+    if (filter.view === 'featured' && !featuredRows.length) {
+      filter.view = 'releases';
+    }
+
     renderHeaderAndCounts();
     renderDrawerContent();
     renderGrid({ resetPage: true });
-    console.log(`⚡ Sonic Radar Studio 初始化完成：${payload.entries.length} 条 · 可直听 ${payload.meta.counts.playable} 条`);
+    console.log(
+      `⚡ Sonic Radar Studio 初始化完成：${payload.entries.length} 条 · 可直听 ${payload.meta.counts.playable} 条` +
+      (featuredEntries.length ? ` · 首页策展 ${featuredEntries.length} 件` : '')
+    );
   }
 
   document.addEventListener('DOMContentLoaded', boot);

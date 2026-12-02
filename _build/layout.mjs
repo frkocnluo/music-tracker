@@ -17,7 +17,7 @@ export function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
-export function renderShell({ cssHash = 'v4', jsHash = 'v4', meta = {} } = {}) {
+export function renderShell({ cssHash = 'v4', jsHash = 'v4', featuredHash = '', meta = {} } = {}) {
   const total = meta.totalEntries || 0;
   const playable = meta.counts?.playable || 0;
 
@@ -37,7 +37,7 @@ export function renderShell({ cssHash = 'v4', jsHash = 'v4', meta = {} } = {}) {
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?h=${esc(cssHash)}">
 </head>
-<body>
+<body data-view="featured" data-featured-hash="${esc(featuredHash)}">
 
 <!-- 1. FREOCAST 式顶部常驻广播试听条 -->
 <div class="broadcast-bar" id="player-dock" data-state="idle" role="region" aria-label="试听广播条">
@@ -92,7 +92,8 @@ export function renderShell({ cssHash = 'v4', jsHash = 'v4', meta = {} } = {}) {
       <a href="#" class="brand" id="brand-reset">Sonic Radar</a>
 
       <nav class="primary-nav" aria-label="主视图">
-        <button type="button" class="view-tab active" data-view="releases" aria-pressed="true">发行<sup id="count-releases">—</sup></button>
+        <button type="button" class="view-tab active" data-view="featured" aria-pressed="true">精选</button>
+        <button type="button" class="view-tab" data-view="releases" aria-pressed="false">发行<sup id="count-releases">—</sup></button>
         <button type="button" class="view-tab" data-view="live" aria-pressed="false">现场<sup id="count-live">—</sup></button>
         <button type="button" class="view-tab" data-view="editorial" aria-pressed="false">专栏<sup id="count-editorial">—</sup></button>
         <button type="button" class="view-tab" data-view="crate" aria-pressed="false">待听箱<sup id="count-crate">0</sup></button>
@@ -105,7 +106,7 @@ export function renderShell({ cssHash = 'v4', jsHash = 'v4', meta = {} } = {}) {
       </div>
     </div>
 
-    <div class="head-row sub">
+    <div class="head-row sub" id="head-sub" hidden>
       <div class="sub-left">
         <div class="layout-switch" role="group" aria-label="视图模式">
           <button type="button" class="mode-btn active" data-layout="grid" aria-pressed="true">画廊 Grid</button>
@@ -191,7 +192,11 @@ export function renderShell({ cssHash = 'v4', jsHash = 'v4', meta = {} } = {}) {
       </div>
     </div>
 
-    <div class="release-grid" id="release-grid" data-layout="grid" aria-live="polite">
+    <section class="featured-canvas" id="featured-canvas" aria-label="大画幅策展精选">
+      <div class="loading-state">Loading exhibition…</div>
+    </section>
+
+    <div class="release-grid" id="release-grid" data-layout="grid" aria-live="polite" hidden>
       <div class="loading-state">Loading archive (${total} entries · ${playable} playable)…</div>
     </div>
 

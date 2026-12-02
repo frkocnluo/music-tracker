@@ -43,12 +43,70 @@ _build/
   e2e.mjs       # 零依赖真实浏览器 CDP 交互回归（34 项断言）
   cache.json    # v3 增量缓存（per-source 状态、enrichment、previewCache、seenIndex）
 data/
+  featured.json # 手动策展首页精选（完全独立于自动抓取，构建仅校验不覆盖）
   radar.json    # 构建产物：前端运行时数据源
 assets/
   css/style.css # Archival Record-Shop 编辑部亮色设计系统
   js/app.js     # 状态驱动前端、播放器连播队列、待听箱持久化与键盘导航
 .github/workflows/update-and-deploy.yml  # 每 12h 抓取并通过 GitHub Actions 发布 Pages
 ```
+
+---
+
+## 如何手动更新首页精选（`data/featured.json`）
+
+站点默认进入大画幅「**精选**」策展首页，由 [`data/featured.json`](data/featured.json) 驱动。**`_build/fetch.mjs` 与 GitHub Actions 自动同步永远不会修改或覆盖该文件**；`_build/build.mjs` 仅在构建时校验 JSON 语法并写入内容哈希用于缓存刷新。
+
+### 1. 五种预设展幅版式（`rows[].layout`）
+
+桌面端采用 18 列展览画册网格（行内 6px 极细缝隙 × 行间超大纯白留白），平板自动折成 2 列、手机折成单列：
+
+| `layout` 值 | 构图说明 | 建议条目数 |
+| --- | --- | --- |
+| `diptych-centered` | 居中双联画，左右两侧留白（跨第 3–9、10–16 列） | 2 |
+| `triptych-equal` | 满幅等宽三联（每项跨 6 列） | 3 |
+| `triptych-staggered` | 不等宽/不等高错落三联，顶端对齐（6 / 4 / 8 列） | 3 |
+| `diptych-bleed` | 满幅超大双联（每项跨 9 列） | 2 |
+| `solo-editorial` | 单件策展特写：左侧大画幅（10 列）+ 右侧长篇策展笔记（7 列） | 1 |
+
+### 2. 两种条目写法（可自由混排）
+
+- **引用模式**：填写 `entryId`（取自 `data/radar.json` 条目的 `id`），自动继承封面、30 秒试听 / 现场嵌入、外链与待听箱同步，同时可用 `note`、`aspect`、`cover`、`images`、`title`、`artist` 等字段按需覆写。
+- **完全自订模式**：不写 `entryId`，直接手写任意站外唱片、老碟或私有推荐；封面既支持外链 URL，也支持仓库内相对路径（如 `assets/featured/my-cover.jpg`）。若提供 `images: [...]` 数组（2 张及以上），画幅将自动开启左右翻页与 `1 / N` 计数。
+
+```json
+{
+  "edition": "ISSUE 01 · WINTER SELECTION",
+  "intro": "一句话本期策展导语",
+  "rows": [
+    {
+      "layout": "diptych-centered",
+      "items": [
+        {
+          "entryId": "sr-2u36bp",
+          "aspect": "4 / 5",
+          "note": "简短墙签评语（可选）",
+          "images": ["https://.../cover-1.jpg", "assets/featured/detail-2.jpg"]
+        },
+        {
+          "title": "自定义唱片名",
+          "artist": "音乐人",
+          "year": "2026",
+          "genres": ["Ambient", "Art Pop"],
+          "aspect": "4 / 5",
+          "cover": "assets/featured/cover.jpg",
+          "audioSrc": "https://.../preview.m4a",
+          "embedId": "可选 YouTube 视频 ID",
+          "url": "https://...",
+          "note": "策展笔记"
+        }
+      ]
+    }
+  ]
+}
+```
+
+编辑保存 `data/featured.json` 后，运行 `node _build/build.mjs` 更新 `index.html` 的缓存哈希并提交推送即可生效。
 
 ---
 

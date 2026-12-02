@@ -70,19 +70,61 @@ async function main() {
     const loaded = waitForLoad(ws.ws);
     await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
     await loaded;
-    // 等待 data/radar.json 拉取并完成首次渲染
+    // 等待 data/featured.json 与 data/radar.json 拉取并完成默认精选页渲染
     for (let i = 0; i < 30; i++) {
-      const n = await evaluate("document.querySelectorAll('.release-card').length");
+      const n = await evaluate("document.querySelectorAll('.featured-item').length");
       if (n > 0) break;
       await sleep(150);
     }
 
     const cardCount = () => evaluate("document.querySelectorAll('.release-card').length");
 
-    console.log('\n▸ 首屏数据加载、画廊/目录双视图与分页渲染');
+    console.log('\n▸ 默认「精选」大画幅策展首页（Polytechnic 18列展幅）');
+    check('默认视图为 featured', await evaluate('document.body.dataset.view'), 'featured');
+    check('精选页隐藏子工具栏 (#head-sub)', await evaluate("document.getElementById('head-sub').hidden"), true);
+    check('精选页隐藏档案网格 (#release-grid)', await evaluate("document.getElementById('release-grid').hidden"), true);
+    check('精选展幅已渲染 5 种预设版式', await evaluate(`
+      new Set([...document.querySelectorAll('.featured-row')].map(r => r.dataset.rowLayout)).size`), 5);
+    check('精选策展条目数 >= 8', await evaluate("document.querySelectorAll('.featured-item').length"), (v) => v >= 8);
+    check('横向无溢出 (桌面 · 精选页)', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+
+    // 多图画幅切换
+    const beforeCounter = await evaluate("document.querySelector('.featured-frame-counter')?.textContent?.trim()");
+    await evaluate("document.querySelector('[data-feat-action=\"next-frame\"]').click()");
+    await sleep(80);
+    const afterCounter = await evaluate("document.querySelector('.featured-frame-counter')?.textContent?.trim()");
+    check('多图画幅切换 (1/2 -> 2/2)', `${beforeCounter} -> ${afterCounter}`, '1 / 2 -> 2 / 2');
+
+    // 精选画幅联动顶部广播条试听
+    await evaluate("document.querySelector('.featured-plate.is-playable').click()");
+    await sleep(260);
+    check('精选画幅直连顶部广播条试听', await evaluate("!document.getElementById('dock-progress-row').hidden"), true);
+    await evaluate("document.getElementById('dock-close').click()");
+
+    // 精选项收藏进待听箱并取消
+    await evaluate("document.querySelector('.featured-item [data-feat-action=\"toggle-save\"]').click()");
+    await sleep(100);
+    check('精选画幅收藏进待听箱 = 1', await evaluate("document.getElementById('count-crate').textContent"), '1');
+    await evaluate("document.querySelector('.featured-item [data-feat-action=\"toggle-save\"]').click()");
+    await sleep(100);
+
+    // 底部通栏 CTA 进入完整雷达档案
+    await evaluate("document.getElementById('enter-archive-btn').click()");
+    await sleep(150);
+    check('底部 CTA 切入发行档案视图', await evaluate('document.body.dataset.view'), 'releases');
+    check('进入档案后恢复子工具栏', await evaluate("!document.getElementById('head-sub').hidden"), true);
+
+    // 点击品牌名回到精选首页，再切回发行继续测完整档案工作流
+    await evaluate("document.getElementById('brand-reset').click()");
+    await sleep(120);
+    check('点击 Sonic Radar 返回精选首页', await evaluate('document.body.dataset.view'), 'featured');
+    await evaluate("document.querySelector('.view-tab[data-view=\"releases\"]').click()");
+    await sleep(120);
+
+    console.log('\n▸ 发行档案、画廊/目录双视图与分页渲染');
     const initCards = await cardCount();
-    check('默认发行视图分页渲染 (<=36)', initCards, (v) => v > 0 && v <= 36);
-    check('横向无溢出 (桌面)', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+    check('发行视图分页渲染 (<=36)', initCards, (v) => v > 0 && v <= 36);
+    check('横向无溢出 (桌面 · 发行页)', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
     check('抽屉信源列表已渲染 (>=10)', await evaluate("document.querySelectorAll('.source-row').length"), (v) => v >= 10);
     check('无废弃黑胶 DOM', await evaluate("document.querySelectorAll('.vinyl-disc').length"), 0);
     check('加载更多按钮可见', await evaluate("!document.getElementById('load-more-wrap').hidden"), true);
@@ -224,12 +266,22 @@ async function main() {
     await sleep(100);
     check('按 Esc 关闭快捷键面板', await evaluate("document.getElementById('shortcuts-popover').hidden"), true);
 
-    console.log('\n▸ 窄屏 430px 响应式');
+    console.log('\n▸ 平板 900px 与手机 430px 响应式');
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 900, height: 1000, deviceScaleFactor: 1, mobile: false
+    });
+    await evaluate("document.querySelector('.view-tab[data-view=\"featured\"]').click()");
+    await sleep(250);
+    check('平板 900px 精选页横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+
     await send('Emulation.setDeviceMetricsOverride', {
       width: 430, height: 900, deviceScaleFactor: 1, mobile: false
     });
-    await sleep(300);
-    check('窄屏横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+    await sleep(250);
+    check('窄屏 430px 精选页横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
+    await evaluate("document.querySelector('.view-tab[data-view=\"releases\"]').click()");
+    await sleep(250);
+    check('窄屏 430px 发行页横向无溢出', await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0);
     await send('Emulation.clearDeviceMetricsOverride');
 
     console.log('\n▸ 运行时健康');

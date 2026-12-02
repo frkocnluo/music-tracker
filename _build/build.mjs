@@ -10,7 +10,48 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const OUTPUT_JSON = path.join(DATA_DIR, 'radar.json');
+const FEATURED_JSON = path.join(DATA_DIR, 'featured.json');
 const OUTPUT_HTML = path.join(ROOT_DIR, 'index.html');
+
+const VALID_FEATURED_LAYOUTS = new Set([
+  'diptych-centered',
+  'triptych-equal',
+  'triptych-staggered',
+  'diptych-bleed',
+  'solo-editorial'
+]);
+
+function inspectFeaturedConfig() {
+  if (!fs.existsSync(FEATURED_JSON)) {
+    return { exists: false, hash: '', rows: 0, items: 0 };
+  }
+  const raw = fs.readFileSync(FEATURED_JSON, 'utf-8');
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`data/featured.json JSON 语法错误：${err.message}`);
+  }
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.rows)) {
+    throw new Error('data/featured.json 必须包含顶层 "rows" 数组');
+  }
+  let itemCount = 0;
+  for (const [idx, row] of parsed.rows.entries()) {
+    if (!row || typeof row !== 'object' || !Array.isArray(row.items)) {
+      throw new Error(`data/featured.json rows[${idx}] 必须包含 "items" 数组`);
+    }
+    if (row.layout && !VALID_FEATURED_LAYOUTS.has(row.layout)) {
+      console.warn(`⚠️  data/featured.json rows[${idx}] 使用了非预设版式 "${row.layout}"，前端将按默认版式回退`);
+    }
+    itemCount += row.items.length;
+  }
+  return {
+    exists: true,
+    hash: crypto.createHash('sha256').update(raw).digest('hex').slice(0, 8),
+    rows: parsed.rows.length,
+    items: itemCount
+  };
+}
 
 const kb = (n) => (n / 1024).toFixed(1) + ' KB';
 
@@ -111,9 +152,10 @@ export function buildSite() {
 
   writeAtomic(OUTPUT_JSON, jsonString);
 
+  const featuredInfo = inspectFeaturedConfig();
   const cssHash = fileHash(path.join(ROOT_DIR, 'assets', 'css', 'style.css'));
   const jsHash = fileHash(path.join(ROOT_DIR, 'assets', 'js', 'app.js'));
-  const htmlContent = renderShell({ cssHash, jsHash, meta });
+  const htmlContent = renderShell({ cssHash, jsHash, featuredHash: featuredInfo.hash, meta });
   writeAtomic(OUTPUT_HTML, htmlContent);
 
   const jsonGz = zlib.gzipSync(jsonString).length;
@@ -123,6 +165,9 @@ export function buildSite() {
     `✅ 构建成功！共 ${entries.length} 条（发行 ${releases.length} / 现场与电台 ${live.length} / 专栏 ${editorial.length}）` +
     ` · 华语 ${meta.counts.sinophone} · 可直听音乐 ${playable.length} · 新上榜 ${new48h.length} · 已评分 ${rated.length}`
   );
+  if (featuredInfo.exists) {
+    console.log(`   data/featured.json: 校验通过（${featuredInfo.rows} 组展幅 · ${featuredInfo.items} 件策展，hash ${featuredInfo.hash}，构建不改写）`);
+  }
   console.log(
     `   data/radar.json: ${kb(Buffer.byteLength(jsonString, 'utf-8'))} (gzip ${kb(jsonGz)})` +
     ` · index.html: ${kb(htmlBytes)} · 耗时 ${Date.now() - t0}ms`
